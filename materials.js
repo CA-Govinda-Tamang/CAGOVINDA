@@ -118,7 +118,7 @@ window.CAP3_ACTS = [
     video:   { link: "https://youtu.be/a4FclAh-3uM", date: "2026-07-26" },
     bareNp:  { link: "https://lawcommission.gov.np/content/12756/12756-cooperatives-act-2017/" },
     bareEn:  { file: "files/cap3/english/Cooperatives_Act_2074_English.pdf", version: "v1.0", date: "2026-11-11" },
-    summary: null,
+    summary: { file: "files/cap3/summary/Cooperatives_Act_2074_Summary.pdf", version: "v1.0", date: "2026-11-22" },
     comp:    { file: "files/cap3/compilation/Cooperatives_Act_2074_Suggested_Answers_RTP_PEPT.pdf", version: "v1.0", date: "2026-11-15" }
   },
   {
@@ -253,7 +253,10 @@ window.CAP2_ACTS = [
       { label: "Audit Act, 2075", file: "files/cap2/english/Audit_Act_2075_English.pdf", version: "v1.0", date: "2026-11-11" }
     ],
     summary: { file: "files/cap2/summary/CA_Act_Regulations_Audit_Act_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    [
+      { label: "CA Act, 2053", file: "files/cap2/compilation/CAP_II_Applied_Law_Nepal_Chartered_Accountants_Act_2053_Compilation.pdf", version: "v1.0", date: "2026-11-22" },
+      { label: "Audit Act, 2075", file: "files/cap2/compilation/CAP_II_Applied_Law_Audit_Act_2075_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
+    ]
   },
   {
     name:    "Companies Act, 2063",
@@ -262,7 +265,7 @@ window.CAP2_ACTS = [
     bareNp:  { link: "https://www.lawcommission.gov.np/content/12157/12157-company-act-2063/" },
     bareEn:  { file: "files/cap2/english/Companies_Act_2063_English.pdf", version: "v1.0", date: "2026-11-11" },
     summary: { file: "files/cap2/summary/Companies_Act_2063_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    { file: "files/cap2/compilation/CAP_II_Applied_Law_Companies_Act_2063_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
   },
   {
     name:    "Industrial Enterprises Act, 2076 & FITTA, 2075",
@@ -278,7 +281,10 @@ window.CAP2_ACTS = [
       { label: "FITTA, 2075", file: "files/cap2/english/FITTA_2075_English.pdf", version: "v1.0", date: "2026-11-11" }
     ],
     summary: { file: "files/cap2/summary/Industrial_Enterprises_Act_2076_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    [
+      { label: "Industrial Enterprises Act, 2076", file: "files/cap2/compilation/CAP_II_Applied_Law_Industrial_Enterprises_Act_2076_Compilation.pdf", version: "v1.0", date: "2026-11-22" },
+      { label: "FITTA, 2075", file: "files/cap2/compilation/CAP_II_Applied_Law_FITTA_2075_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
+    ]
   },
   {
     name:    "Banks and Financial Institutions Act, 2073",
@@ -287,7 +293,7 @@ window.CAP2_ACTS = [
     bareNp:  { link: "https://lawcommission.gov.np/content/12214/12214-bank-and-financial-institution/" },
     bareEn:  { file: "files/cap2/english/BAFIA_2073_English.pdf", version: "v1.0", date: "2026-11-11" },
     summary: { file: "files/cap2/summary/BAFIA_2073_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    { file: "files/cap2/compilation/CAP_II_Applied_Law_Banks_and_Financial_Institutions_Act_2073_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
   },
   {
     name:    "Nepal Rastra Bank Act, 2058",
@@ -296,7 +302,7 @@ window.CAP2_ACTS = [
     bareNp:  { link: "https://lawcommission.gov.np/content/12211/12211-nepal-rastra-bank-act-2058/" },
     bareEn:  { file: "files/cap2/english/NRB_Act_2058_English.pdf", version: "v1.0", date: "2026-11-11" },
     summary: { file: "files/cap2/summary/NRB_Act_2058_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    { file: "files/cap2/compilation/CAP_II_Applied_Law_Nepal_Rastra_Bank_Act_2058_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
   },
   {
     name:    "Insurance Act, 2079",
@@ -305,7 +311,7 @@ window.CAP2_ACTS = [
     bareNp:  { link: "https://lawcommission.gov.np/content/12233/12233-insurance-act-2079/" },
     bareEn:  { file: "files/cap2/english/Insurance_Act_2079_English.pdf", version: "v1.0", date: "2026-11-11" },
     summary: { file: "files/cap2/summary/Insurance_Act_2079_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    { file: "files/cap2/compilation/CAP_II_Applied_Law_Insurance_Act_2079_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
   },
   {
     name:    "Securities Act, 2063",
@@ -314,7 +320,7 @@ window.CAP2_ACTS = [
     bareNp:  { link: "https://lawcommission.gov.np/content/12228/12228-securities-act-2063/" },
     bareEn:  { file: "files/cap2/english/Securities_Act_2063_English.pdf", version: "v1.0", date: "2026-11-11" },
     summary: { file: "files/cap2/summary/Securities_Act_2063_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    { file: "files/cap2/compilation/CAP_II_Applied_Law_Securities_Act_2063_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
   },
   {
     name:    "Employment / Labour Related Acts",
@@ -337,7 +343,9 @@ window.CAP2_ACTS = [
       { label: "Bonus Act, 2030", file: "files/cap2/english/Bonus_Act_2030_English.pdf", version: "v1.0", date: "2026-11-15" }
     ],
     summary: null,
-    comp:    null
+    comp:    [
+      { label: "Labour Act, 2074", file: "files/cap2/compilation/CAP_II_Applied_Law_Labour_Act_2074_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
+    ]
   },
   {
     name:    "Civil Code, 2074 – Part V",
@@ -347,7 +355,7 @@ window.CAP2_ACTS = [
     bareNp:  { link: "https://lawcommission.gov.np/content/13455/civil-code-2074/" },
     bareEn:  { file: "files/cap2/english/Civil_Code_2074_Part_V_English.pdf", version: "v1.0", date: "2026-11-15" },
     summary: { file: "files/cap2/summary/Civil_Code_2074_Part_V_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    { file: "files/cap2/compilation/CAP_II_Applied_Law_National_Civil_Code_2074_Contract_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
   },
   {
     name:    "Acts Related to Social Organizations",
@@ -363,7 +371,9 @@ window.CAP2_ACTS = [
       { label: "Social Welfare Act, 2049", file: "files/cap2/english/Social_Welfare_Act_2049_English.pdf", version: "v1.0", date: "2026-11-15" }
     ],
     summary: { file: "files/cap2/summary/Social_Organizations_Acts_Summary.pdf", version: "v1.0", date: "2026-11-11" },
-    comp:    null
+    comp:    [
+      { label: "Social Welfare Act, 2049", file: "files/cap2/compilation/CAP_II_Applied_Law_Social_Welfare_Act_2049_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
+    ]
   },
   {
     name:    "Public Procurement Act, 2063",
@@ -372,13 +382,20 @@ window.CAP2_ACTS = [
     video:   null,
     bareNp:  { link: "https://lawcommission.gov.np/content/12891/12891-public-procurement-act-2063/" },
     bareEn:  { file: "files/cap3/english/Public_Procurement_Act_2063_English.pdf", version: "v1.0", date: "2026-11-11" },   // same file as CAP III
-    summary: null,
-    comp:    null
+    summary: null
+    // no compilation: Public Procurement is new to the Application Level syllabus (no past questions yet)
   }
 ];
 
 // Exam corner (CAP II)
 window.CAP2_EXAM = [
+  { type: "Master revision", title: "Last Minute Revision – All 12 Acts",
+    desc: "All 12 Acts of Applied Law in one video, with the summary slides used in the video and a compilation of detailed suggested answers.",
+    video: { link: "https://youtu.be/DhlfnhoRQ-k", date: "2026-11-22" },
+    files: [
+      { label: "Summary deck (slides used in the video)", file: "files/cap2/exam/Last_Minute_Revision_All_12_Acts_Summary.pdf", version: "v1.0", date: "2026-11-22" },
+      { label: "Compilation with detailed suggested answers", file: "files/cap2/exam/Last_Minute_Revision_All_12_Acts_Suggested_Answers.pdf", version: "v1.0", date: "2026-11-22" }
+    ] },
   { type: "Revision series · MCQ practice", title: "Applied Law MCQ Practice – Free Web Quiz",
     desc: "Exam-style objective questions for ICAN Application Level (new syllabus) in the 10 × 2 + 10 × 1 pattern, with instant explanations and section references.",
     link: "https://application-level-mcq-ican.netlify.app/", cta: "Start quiz", gc: "quiz-open", size: "Free · no sign-up",
@@ -400,7 +417,7 @@ window.BANK_ACTS = [
     soon:    true,
     video:   null,
     bareNp:  { link: "https://lawcommission.gov.np/content/13397/electronic--electronic--traded-international-act--2063/" },
-    bareEn:  null,
+    bareEn:  { file: "files/banking/english/Electronic_Transactions_Act_2063_English.pdf", version: "v1.0", date: "2026-11-22" },
     summary: null
   },
   {
@@ -409,7 +426,7 @@ window.BANK_ACTS = [
     soon:    true,
     video:   null,
     bareNp:  { link: "https://lawcommission.gov.np/content/12209/12209-negotiable-instruments-act-20/" },
-    bareEn:  null,
+    bareEn:  { file: "files/banking/english/Negotiable_Instruments_Act_2034_English.pdf", version: "v1.0", date: "2026-11-22" },
     summary: null
   },
   {
@@ -418,7 +435,7 @@ window.BANK_ACTS = [
     soon:    true,
     video:   null,
     bareNp:  { link: "https://lawcommission.gov.np/content/12215/12215-payment-and-settlement-act-20/" },
-    bareEn:  null,
+    bareEn:  { file: "files/banking/english/Payment_and_Settlement_Act_2075_English.pdf", version: "v1.0", date: "2026-11-22" },
     summary: null
   },
   {
@@ -427,7 +444,7 @@ window.BANK_ACTS = [
     soon:    true,
     video:   null,
     bareNp:  { link: "https://lawcommission.gov.np/content/13400/rights-of-information-act--2064/" },
-    bareEn:  null,
+    bareEn:  { file: "files/banking/english/Right_to_Information_Act_2064_English.pdf", version: "v1.0", date: "2026-11-22" },
     summary: null
   }
 ];
@@ -435,6 +452,9 @@ window.BANK_ACTS = [
 // ----------------------- Notices and corrections ---------------------------
 // Newest first. Shown on the home page (latest 5).
 window.NOTICES = [
+  { date: "2026-11-22", title: "New: CAP II / Application Level Last Minute Revision",
+    text: "All 12 Acts of Applied Law in one video, with the summary deck and a compilation of detailed suggested answers. Also added: Act-wise suggested answers compilations for CAP II, the Cooperatives Act summary for CAP III and English translations of 4 banking Acts.",
+    link: "#cap-ii", linkText: "Open CAP II" },
   { date: "2026-11-16", title: "📌 Correction: NCA Act – Disciplinary Committee (Rule 67)",
     text: "A member's term is one year, and the member MAY be nominated again after the term ends. The notes and slides on the website have been updated: Last Minute Revision summary deck and compilation, and the NCA Act compilation (now v1.1). Thanks to Binayak Regmi for pointing this out 🙏",
     link: "#cap-iii", linkText: "Open CAP III" }
