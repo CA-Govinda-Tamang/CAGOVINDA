@@ -230,7 +230,8 @@ window.CAP3_EXAM = [
     ] },
   { type: "Punishments and penalties", title: "Punishments and Penalties – All 19 Acts",
     desc: "Offences, fines, imprisonment, regulators' fines and appeal rules from the latest Nepali texts.",
-    file: null, version: "v1.0", date: null, video: null },
+    file: "files/cap3/exam/Punishments_and_Penalties_All_19_Acts.pdf", version: "v1.0", date: "2026-11-29",
+    video: { link: "https://youtu.be/y-jlOLFCKyA", date: "2026-11-29" } },
   { placeholder: true, type: "Next series", title: "Coming soon", desc: "New revision series will appear here." }
 ];
 
@@ -452,6 +453,9 @@ window.BANK_ACTS = [
 // ----------------------- Notices and corrections ---------------------------
 // Newest first. Shown on the home page (latest 5).
 window.NOTICES = [
+  { date: "2026-11-29", title: "New: CAP III Punishments and Penalties – All 19 Acts",
+    text: "Every offence, fine, imprisonment term and regulator's administrative fine across all 19 Acts, with exam frequency for each Act. Watch the video and download the slides (PDF) from the CAP III Exam corner.",
+    link: "#cap-iii", linkText: "Open CAP III" },
   { date: "2026-11-22", title: "New: CAP II / Application Level Last Minute Revision",
     text: "All 12 Acts of Applied Law in one video, with the summary deck and a compilation of detailed suggested answers. Also added: Act-wise suggested answers compilations for CAP II, the Cooperatives Act summary for CAP III and English translations of 4 banking Acts.",
     link: "#cap-ii", linkText: "Open CAP II" },
