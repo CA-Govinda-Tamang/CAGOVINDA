@@ -327,8 +327,7 @@ window.CAP2_ACTS = [
     name:    "Employment / Labour Related Acts",
     area:    "4. Labour & Employment · 10%",
     covers:  "Labour Act, 2074, Contribution-based Social Security Act, 2074, Employee Provident Fund Act, 2019, Citizens Investment Trust Act, 2047 & Bonus Act, 2030",
-    soon:    true,
-    video:   null,
+    video:   { link: "https://youtu.be/demIsvsBR4E", date: "2026-12-05" },
     bareNp:  [
       { label: "Labour Act, 2074", link: "https://lawcommission.gov.np/content/13309/labor-act--2017/" },
       { label: "Contribution-based Social Security Act, 2074", link: "https://lawcommission.gov.np/content/13308/continuous-social-security-act--2074/" },
@@ -343,7 +342,7 @@ window.CAP2_ACTS = [
       { label: "Citizens Investment Trust Act, 2047", file: "files/cap2/english/CIT_Act_2047_English.pdf", version: "v1.0", date: "2026-11-15" },
       { label: "Bonus Act, 2030", file: "files/cap2/english/Bonus_Act_2030_English.pdf", version: "v1.0", date: "2026-11-15" }
     ],
-    summary: null,
+    summary: { file: "files/cap2/summary/Employment_Labour_Acts_Summary.pdf", version: "v1.0", date: "2026-12-05" },
     comp:    [
       { label: "Labour Act, 2074", file: "files/cap2/compilation/CAP_II_Applied_Law_Labour_Act_2074_Compilation.pdf", version: "v1.0", date: "2026-11-22" }
     ]
@@ -453,6 +452,9 @@ window.BANK_ACTS = [
 // ----------------------- Notices and corrections ---------------------------
 // Newest first. Shown on the home page (latest 5).
 window.NOTICES = [
+  { date: "2026-12-05", title: "New: CAP II Employment / Labour Related Acts",
+    text: "Labour Act, Social Security Act, EPF Act, CIT Act and Bonus Act in one video, with the summary slides (PDF) to download.",
+    link: "#cap-ii", linkText: "Open CAP II" },
   { date: "2026-11-29", title: "New: CAP III Punishments and Penalties – All 19 Acts",
     text: "Every offence, fine, imprisonment term and regulator's administrative fine across all 19 Acts, with exam frequency for each Act. Watch the video and download the slides (PDF) from the CAP III Exam corner.",
     link: "#cap-iii", linkText: "Open CAP III" },
