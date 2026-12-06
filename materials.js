@@ -91,7 +91,7 @@ window.CAP3_ACTS = [
     video:   { link: "https://youtu.be/gIq_mxZ9T-E", date: "2026-06-13" },
     bareNp:  { link: "https://lawcommission.gov.np/content/12228/12228-securities-act-2063/" },
     bareEn:  { file: "files/cap3/english/Securities_Act_2063_English.pdf", version: "v1.0", date: "2026-11-11" },
-    summary: null,
+    summary: { file: "files/cap3/summary/Securities_Act_2063_Summary.pdf", version: "v1.0", date: "2026-12-06" },
     comp:    { file: "files/cap3/compilation/Securities_Act_2063_Suggested_Answers_RTP_PEPT.pdf", version: "v1.0", date: "2026-11-15" }
   },
   {
@@ -163,7 +163,7 @@ window.CAP3_ACTS = [
     video:   { link: "https://youtu.be/RL39aPSOEfw", date: "2026-07-04" },
     bareNp:  { link: "https://lawcommission.gov.np/content/12158/12158-damashahi-act-2063/" },
     bareEn:  { file: "files/cap3/english/Insolvency_Act_2063_English.pdf", version: "v1.0", date: "2026-11-11" },
-    summary: null,
+    summary: { file: "files/cap3/summary/Insolvency_Act_2063_Summary.pdf", version: "v1.0", date: "2026-12-06" },
     comp:    { file: "files/cap3/compilation/Insolvency_Act_2063_Suggested_Answers_RTP_PEPT.pdf", version: "v1.0", date: "2026-11-15" }
   },
   {
