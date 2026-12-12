@@ -432,11 +432,10 @@ window.BANK_ACTS = [
   {
     name:    "Payment and Settlement Act, 2075",
     area:    "Payments & Instruments",
-    soon:    true,
-    video:   null,
+    video:   { link: "https://youtu.be/_HvKjrvdS-Q", date: "2026-12-12" },
     bareNp:  { link: "https://lawcommission.gov.np/content/12215/12215-payment-and-settlement-act-20/" },
     bareEn:  { file: "files/banking/english/Payment_and_Settlement_Act_2075_English.pdf", version: "v1.0", date: "2026-11-22" },
-    summary: null
+    summary: { file: "files/banking/summary/Payment_and_Settlement_Act_2075_Summary.pdf", version: "v1.0", date: "2026-12-12" }
   },
   {
     name:    "Right to Information Act, 2064",
@@ -452,6 +451,9 @@ window.BANK_ACTS = [
 // ----------------------- Notices and corrections ---------------------------
 // Newest first. Shown on the home page (latest 5).
 window.NOTICES = [
+  { date: "2026-12-12", title: "New: Payment and Settlement Act, 2075 (Banking Exams)",
+    text: "Video lecture and summary slides (PDF) on the Payment and Settlement Act, 2075 are now available.",
+    link: "#banking", linkText: "Open Banking Exams" },
   { date: "2026-12-05", title: "New: CAP II Employment / Labour Related Acts",
     text: "Labour Act, Social Security Act, EPF Act, CIT Act and Bonus Act in one video, with the summary slides (PDF) to download.",
     link: "#cap-ii", linkText: "Open CAP II" },
