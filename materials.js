@@ -26,9 +26,14 @@
      window.NOTICES, e.g.
        { date: "2026-11-20", title: "...", text: "...", link: "#cap-iii", linkText: "Open CAP III" },
      link and linkText are optional. Notices from the last 7 days show a "New" tag.
-   - Banking: { from: "<exact CAP III Act name>", area: "..." } copies that CAP III
-     card (video, Nepali link, English, summary). Update the CAP III card and the
-     Banking card updates by itself. Compilations are not shown in Banking.
+     The home page shows only the latest 2; the "Notices" tab shows all of them.
+   - Nepal Laws – Beyond CA course (window.BANK_ACTS): Acts outside the current
+     CA syllabus. Same fields as other cards, without "comp". Which course each
+     Act belongs to (CAP III, Advisory, CAP II, Application) is set in syllabus.js.
+     PDFs for these Acts stay in the files/banking/... folders (old folder name is
+     kept so existing links and Google results keep working).
+   - Amendment tracker (window.AMENDMENTS, at the bottom of this file): see the
+     notes just above that list.
    ===================================================================== */
 
 // ------------------------- CAP III / CA Membership -------------------------
@@ -403,39 +408,54 @@ window.CAP2_EXAM = [
   { placeholder: true, type: "Next series", title: "Coming soon", desc: "Revision decks and new series for Application Level will appear here." }
 ];
 
-// ------------------------------ Banking Exams ------------------------------
-// "from" = copy the CAP III card with exactly this name (video, Nepali link, English, summary).
-// New Acts: same fields as other cards, but no "comp" line (no compilation in Banking).
+// ------------------- Nepal Laws – Beyond CA course ------------------------
+// (Shown on the page "#beyond-ca". The list keeps its old name BANK_ACTS so nothing else breaks.)
+// Acts outside the current CA syllabus. ETA, Payment and Settlement, PPP and Secured Transactions
+// join the Advisory Level syllabus from June 2028. Banking laws (NRB, BAFIA, AML, Banking Offence) are in CAP III.
+// Same fields as other cards, but no "comp" line (no compilation in this section).
 window.BANK_ACTS = [
-  { from: "Nepal Rastra Bank Act, 2058",                 area: "Banking" },
-  { from: "Banks and Financial Institutions Act, 2073",  area: "Banking" },
-  { from: "Money Laundering Prevention Act, 2064",       area: "Compliance" },
-  { from: "Banking Offence and Punishment Act, 2064",    area: "Banking" },
   {
     name:    "Electronic Transactions Act, 2063",
-    area:    "Payments & Instruments",
-    soon:    true,
-    video:   null,
+    area:    "Advisory from June 2028",
+    video:   { link: "https://youtu.be/B1OMM7hMgnM", date: "2026-12-19" },
     bareNp:  { link: "https://lawcommission.gov.np/content/13397/electronic--electronic--traded-international-act--2063/" },
     bareEn:  { file: "files/banking/english/Electronic_Transactions_Act_2063_English.pdf", version: "v1.0", date: "2026-11-22" },
+    summary: { file: "files/banking/summary/Electronic_Transactions_Act_2063_Summary.pdf", version: "v1.0", date: "2026-12-19" }
+  },
+  {
+    name:    "Payment and Settlement Act, 2075",
+    area:    "Advisory from June 2028",
+    video:   { link: "https://youtu.be/_HvKjrvdS-Q", date: "2026-12-12" },
+    bareNp:  { link: "https://lawcommission.gov.np/content/12215/12215-payment-and-settlement-act-20/" },
+    bareEn:  { file: "files/banking/english/Payment_and_Settlement_Act_2075_English.pdf", version: "v1.0", date: "2026-11-22" },
+    summary: { file: "files/banking/summary/Payment_and_Settlement_Act_2075_Summary.pdf", version: "v1.0", date: "2026-12-12" }
+  },
+  {
+    name:    "Public Private Partnership and Investment Act, 2075",
+    area:    "Advisory from June 2028",
+    soon:    true,
+    video:   null,
+    bareNp:  { link: "https://lawcommission.gov.np/content/12168/12168-public-private-partnership-and/" },
+    bareEn:  null,
+    summary: null
+  },
+  {
+    name:    "Secured Transactions Act, 2063",
+    area:    "Advisory from June 2028",
+    soon:    true,
+    video:   null,
+    bareNp:  null,
+    bareEn:  null,
     summary: null
   },
   {
     name:    "Negotiable Instruments Act, 2034",
-    area:    "Payments & Instruments",
+    area:    "Banking & Payments",
     soon:    true,
     video:   null,
     bareNp:  { link: "https://lawcommission.gov.np/content/12209/12209-negotiable-instruments-act-20/" },
     bareEn:  { file: "files/banking/english/Negotiable_Instruments_Act_2034_English.pdf", version: "v1.0", date: "2026-11-22" },
     summary: null
-  },
-  {
-    name:    "Payment and Settlement Act, 2075",
-    area:    "Payments & Instruments",
-    video:   { link: "https://youtu.be/_HvKjrvdS-Q", date: "2026-12-12" },
-    bareNp:  { link: "https://lawcommission.gov.np/content/12215/12215-payment-and-settlement-act-20/" },
-    bareEn:  { file: "files/banking/english/Payment_and_Settlement_Act_2075_English.pdf", version: "v1.0", date: "2026-11-22" },
-    summary: { file: "files/banking/summary/Payment_and_Settlement_Act_2075_Summary.pdf", version: "v1.0", date: "2026-12-12" }
   },
   {
     name:    "Right to Information Act, 2064",
@@ -449,11 +469,17 @@ window.BANK_ACTS = [
 ];
 
 // ----------------------- Notices and corrections ---------------------------
-// Newest first. Shown on the home page (latest 5).
+// Newest first. Home page shows the latest 2; the Notices tab shows all.
 window.NOTICES = [
-  { date: "2026-12-12", title: "New: Payment and Settlement Act, 2075 (Banking Exams)",
+  { date: "2026-12-19", title: "New: Electronic Transactions Act, 2063 – video and summary",
+    text: "The video lecture and the summary slides (PDF) on the Electronic Transactions Act, 2063 are now available. The Act is part of the Advisory Level syllabus from June 2028.",
+    link: "#beyond-ca", linkText: "Open Nepal Laws – Beyond CA" },
+  { date: "2026-12-19", title: "New: Amendment tracker, syllabus guide and list of English translations",
+    text: "Amendments shows the ordinances and bills now before Parliament for the Acts on this site. Syllabus explains the switch to the Application and Advisory Levels, with the Acts and sections in each. Translations lists every unofficial English translation on the site, A–Z. The Banking Exams section is now Nepal Laws – Beyond CA course.",
+    link: "#syllabus", linkText: "Open the syllabus guide" },
+  { date: "2026-12-12", title: "New: Payment and Settlement Act, 2075 (Nepal Laws – Beyond CA course)",
     text: "Video lecture and summary slides (PDF) on the Payment and Settlement Act, 2075 are now available.",
-    link: "#banking", linkText: "Open Banking Exams" },
+    link: "#beyond-ca", linkText: "Open Nepal Laws – Beyond CA" },
   { date: "2026-12-05", title: "New: CAP II Employment / Labour Related Acts",
     text: "Labour Act, Social Security Act, EPF Act, CIT Act and Bonus Act in one video, with the summary slides (PDF) to download.",
     link: "#cap-ii", linkText: "Open CAP II" },
@@ -473,3 +499,236 @@ window.PLAYLISTS = {
   cap3: "https://www.youtube.com/playlist?list=PLoyZ6N3iLkfJv2ojMu_MmMD-ppHW6R5bi",
   cap2: "https://www.youtube.com/playlist?list=PLRZMF96kcNnU"
 };
+
+// ------------------------- Amendment tracker -------------------------------
+// Shown on the "Amendments" tab. Only Acts covered on this site. One entry per Act.
+//   act:     name shown on the card
+//   ids:     syllabus.js ids of the Act(s) – used to show the course tags and to list
+//            every other Act under "No bill or ordinance pending"
+//   stage:   "bill"  = bill in Parliament        "ord"   = ordinance, awaiting Parliament
+//            "force" = amendment in force        "draft" = draft / proposal only
+//   events:  newest first. The first is shown in full; older ones go under "Earlier changes".
+//     process + done draw the progress bar (done = number of steps finished):
+//       "bill"      → Registered, General discussion, Committee, Committee report,
+//                     Passed by House of Representatives, Passed by National Assembly, Authenticated
+//       "ordinance" → Ordinance issued, Tabled in both Houses, Approved by both Houses, Replacement Act authenticated
+//       "act"       → Passed by both Houses, Authenticated, In force
+//     issued:   for ordinances, the date of issue (used for the 60-day deadline)
+//     sections: sections added / changed (from the tracker)
+//     dateText (optional) replaces the formatted date, e.g. "July 2026".
+//
+// 60-DAY RULE: an ordinance lapses unless both Houses approve it within 60 days of the first
+// meeting of both Houses after it was issued (Article 114 of the Constitution). When the Houses
+// meet, put that date in PARLIAMENT.sitting – every ordinance card then shows its deadline.
+window.PARLIAMENT = {
+  sitting: null,      // e.g. "2026-12-23" once both Houses have actually met
+  note: "Both Houses have been called to meet on 23 December 2026. The 60-day period starts from the first meeting of both Houses."
+};
+window.AMENDMENTS_CHECKED = "2026-12-19";
+window.AMENDMENTS = [
+  {
+    act: "Banks and Financial Institutions Act, 2073", ids: ["bafia"], stage: "ord",
+    summary: "Tighter rules on bank ownership and related-party lending.",
+    events: [
+      { date: "2026-12-09", issued: "2026-12-09", title: "Ordinance to Amend Some Nepal Acts relating to Finance, 2083",
+        process: "ordinance", done: 1,
+        sections: "2(cha) – 2% changed to 1%; 2(kana) replaced; 52 replaced; 55 – (2A) added, (3A) replaced, (3B)–(3E) added; 57 – (5A), (8A)–(8D) added; 112 replaced",
+        changes: [
+          "Significant shareholder threshold lowered from 2% to 1% of a bank's shares",
+          "Companies linked to directors, officials and their families treated as related parties; lending to them restricted, with listed exceptions",
+          "Banks to keep beneficial-ownership records and report related-party lending to NRB every month",
+          "Banks may temporarily step in to run troubled PPP projects they have financed, with the public authority's approval",
+          "Transfer of property auctioned by banks cannot be blocked by the previous owner's personal liabilities (government dues on the property still payable)"
+        ],
+        sources: [
+          { label: "Kathmandu Post – 1% significant owners", link: "https://kathmandupost.com/money/2026/12/12/bank-shareholders-with-over-1-percent-stake-deemed-significant-owners" }
+        ] }
+    ]
+  },
+  {
+    act: "Securities Act, 2063", ids: ["securities"], stage: "ord",
+    summary: "New investment products, NRN trading and SEBON powers over IPO eligibility.",
+    events: [
+      { date: "2026-12-09", issued: "2026-12-09", title: "Ordinance to Amend Some Nepal Acts relating to Finance, 2083",
+        process: "ordinance", done: 1,
+        sections: "2(ta1), 29A, 35A, 75A, 75B and 109A added",
+        changes: [
+          "Specialised investment funds (private equity, venture capital, hedge funds) defined; foreign investors may invest and repatriate proceeds",
+          "Infrastructure investment trusts and exchange-traded funds allowed",
+          "Non-resident Nepalis may trade securities in both primary and secondary markets",
+          "SEBON may set sector-based eligibility criteria for IPOs, including a 70% scoring threshold"
+        ],
+        sources: [
+          { label: "Kathmandu Post", link: "https://kathmandupost.com/money/2026/12/12/bank-shareholders-with-over-1-percent-stake-deemed-significant-owners" }
+        ] }
+    ]
+  },
+  {
+    act: "Insurance Act, 2079", ids: ["insurance"], stage: "ord",
+    summary: "Premium share issues allowed after a Supreme Court ruling, plus ownership caps and new reinsurance options.",
+    events: [
+      { date: "2026-12-09", issued: "2026-12-09", title: "Ordinance to Amend Some Nepal Acts relating to Finance, 2083",
+        process: "ordinance", done: 1,
+        sections: "2(ga), 2(sa) replaced; 6(1) – (c1) and (f) added; 6(2)(f) wording; 8(1)(a), 25(3), 27(1)(tha), 34, 35, 45, 46, 49, 50, 57, 59, 62 changed; 81A added; 82, 85, 92, 101 changed",
+        changes: [
+          "Shares may be issued at face value or at a price approved by SEBON – follows the July 2026 Supreme Court ruling that premium issues were not allowed",
+          "An individual, family members and related persons together capped at 15% of a proposed insurer's paid-up capital",
+          "Family holdings added together when testing the 1% financial-interest threshold",
+          "Non-life insurers may enter co-insurance agreements, use alternative risk tools and accept reinsurance from domestic insurers"
+        ],
+        sources: [
+          { label: "Onlinekhabar", link: "https://english.onlinekhabar.com/insurance-companies-allowed-to-issue-shares-at-premium-founder-shareholding-capped-at-15-per-cent.html" }
+        ] },
+      { date: "2026-05-04", title: "Ordinance to Amend Some Nepal Acts, 2083 – lapsed",
+        summary: "This May 2026 ordinance (20 Acts, including the Insurance Act) lapsed after Parliament did not approve it within 60 days. A bill to reinstate its provisions passed the committee stage on 3 December 2026.",
+        sources: [
+          { label: "Rising Nepal", link: "https://risingnepaldaily.com/news/89301" }
+        ] }
+    ]
+  },
+  {
+    act: "Public Procurement Act, 2063", ids: ["ppa"], stage: "ord",
+    summary: "Second amendment in force since July 2026; a further ordinance in December 2026 tightens bidding rules.",
+    events: [
+      { date: "2026-12-08", issued: "2026-12-08", title: "Ordinance to Amend Some Nepal Acts relating to Good Governance, Public Procurement and Investment, for Investment Facilitation and Infrastructure Development, 2083",
+        process: "ordinance", done: 1,
+        sections: "2(jha1); 4A(4) and (5) added; 8, 10, 12, 13, 25, 26, 52B, 55, 57, 59, 65, 66A, 74 changed",
+        changes: [
+          "Price adjustment allowed for construction materials; independently implementable phases can be tendered separately",
+          "5% performance guarantee required",
+          "Bidders' existing workload and capacity to be examined",
+          "Bids substantially above the estimate, or 30% or more below it, excluded"
+        ],
+        sources: [
+          { label: "Kathmandu Post", link: "https://kathmandupost.com/money/2026/12/09/nepal-eases-investment-rules-targeting-infrastructure-summit" }
+        ] },
+      { date: "2026-07-10", dateText: "July 2026", title: "Public Procurement (Second Amendment) Act, 2083",
+        process: "act", done: 3,
+        summary: "The April 2026 ordinance was replaced by an Act certified in July 2026.",
+        sources: [
+          { label: "Himalayan Times – certified", link: "https://thehimalayantimes.com/nepal/president-paudel-certifies-four-key-bills" }
+        ] }
+    ]
+  },
+  {
+    act: "Public Private Partnership and Investment Act, 2075", ids: ["ppp"], stage: "ord",
+    summary: "Same December 2026 ordinance as the Public Procurement Act. This Act joins the Advisory syllabus from June 2028.",
+    events: [
+      { date: "2026-12-08", issued: "2026-12-08", title: "Ordinance to Amend Some Nepal Acts relating to Good Governance, Public Procurement and Investment, for Investment Facilitation and Infrastructure Development, 2083",
+        process: "ordinance", done: 1,
+        changes: [
+          "Definition of \"infrastructure\" in Section 2 replaced, widening the projects that can be done as PPP",
+          "Statutory basis for project licences, lender direct agreements and hybrid annuity financing",
+          "Government financial commitments to PPP projects to be assessed"
+        ],
+        sources: [
+          { label: "Niti Partners briefing", link: "https://nitipartners.com/case/nepal-ppp-act-amended-ordinance-2026/" }
+        ] }
+    ]
+  },
+  {
+    act: "Labour Act, 2074", ids: ["labour"], stage: "ord",
+    summary: "Minimum wage and social security extended to part-time and probationary workers.",
+    events: [
+      { date: "2026-12-08", issued: "2026-12-08", title: "Ordinance to Amend Some Nepal Acts relating to Labour and Foreign Employment, for Investment Facilitation and Infrastructure Development, 2083",
+        process: "ordinance", done: 1,
+        sections: "10A and 13A added; 58, 59 and 131 changed",
+        changes: [
+          "New Section 10A: minimum wage and social security mandatory for part-time and probationary workers",
+          "Social Security Fund enrolment made mandatory for workers in all sectors; labour offices to check enrolment"
+        ],
+        sources: [
+          { label: "Onlinekhabar", link: "https://english.onlinekhabar.com/minimum-wages-social-security-made-mandatory-for-part-time-and-probationary-workers.html" }
+        ] }
+    ]
+  },
+  {
+    act: "Contribution-based Social Security Act, 2074", ids: ["ssa"], stage: "ord",
+    summary: "Part of the Application Level employment Acts (s.3–10).",
+    events: [
+      { date: "2026-12-08", issued: "2026-12-08", title: "Contribution-Based Social Security (First Amendment) Ordinance, 2083",
+        process: "ordinance", done: 1,
+        changes: [
+          "Enrolment in the Social Security Fund mandatory for workers in all sectors",
+          "Contribution base set at no less than 60% of remuneration"
+        ],
+        sources: [
+          { label: "Kathmandu Post", link: "https://kathmandupost.com/money/2026/12/09/nepal-eases-investment-rules-targeting-infrastructure-summit" }
+        ] }
+    ]
+  },
+  {
+    act: "Nepal Rastra Bank Act, 2058", ids: ["nrb"], stage: "bill",
+    summary: "Broad rewrite of the central bank law: autonomy, digital currency, shorter terms for the top leadership and a wider supervisory reach.",
+    events: [
+      { date: "2026-09-16", title: "Nepal Rastra Bank (Third Amendment) Bill, 2083",
+        process: "bill", done: 4,
+        summary: "Tabled in the House of Representatives in June 2026. The Finance Committee passed its report on 16 September 2026; the bill still needs votes in both Houses.",
+        changes: [
+          "Digital currency issued by NRB brought within the legal meaning of currency",
+          "Committee version cuts the term of the Governor, Deputy Governors and board directors from five years to three",
+          "NRB to issue its monetary policy every year on Shrawan 1",
+          "NRB supervision extended to the Citizen Investment Trust, Employees Provident Fund and Social Security Fund"
+        ],
+        sources: [
+          { label: "ShareSansar – committee report", link: "https://www.sharesansar.com/newsdetail/nepal-rastra-bank-act-amendment-bill-report-passed-unanimously-by-finance-committee-2026-09-16" }
+        ] }
+    ]
+  },
+  {
+    act: "Payment and Settlement Act, 2075", ids: ["pns"], stage: "bill",
+    summary: "Joins the Advisory syllabus from June 2028.",
+    events: [
+      { date: "", title: "Payment and Settlement (First Amendment) Bill, 2083", process: "bill", done: 2,
+        summary: "Under discussion in the parliamentary committee. A summary of the changes will be added." }
+    ]
+  },
+  {
+    act: "Employee Provident Fund Act, 2019", ids: ["epf"], stage: "bill",
+    summary: "Part of the Application Level employment Acts (s.3, 12–15).",
+    events: [
+      { date: "", title: "Employees Provident Fund (Tenth Amendment) Bill, 2083", process: "bill", done: 2,
+        summary: "Under discussion in the parliamentary committee. A summary of the changes will be added." }
+    ]
+  },
+  {
+    act: "Citizens Investment Trust Act, 2047", ids: ["cit"], stage: "bill",
+    summary: "Part of the Application Level employment Acts (s.15–19).",
+    events: [
+      { date: "", title: "Citizen Investment Trust (Third Amendment) Bill, 2083", process: "bill", done: 2,
+        summary: "Under discussion in the parliamentary committee. A summary of the changes will be added." }
+    ]
+  },
+  {
+    act: "Money Laundering Prevention Act, 2064", ids: ["mlpa"], stage: "force",
+    summary: "Third amendment in force since July 2026: wider predicate offences and stronger investigation powers.",
+    events: [
+      { date: "2026-07-10", dateText: "July 2026", title: "Prevention of Money Laundering (Third Amendment) Act, 2083",
+        process: "act", done: 3,
+        changes: [
+          "Smuggling and insider trading added as offences that can be prosecuted as money laundering",
+          "Stronger prosecution of laundering linked to tax offences, market manipulation and foreign-exchange offences",
+          "Department of Money Laundering Investigation given authority to investigate financial crimes"
+        ],
+        sources: [
+          { label: "Himalayan Times – certified", link: "https://thehimalayantimes.com/nepal/president-paudel-certifies-four-key-bills" }
+        ] }
+    ]
+  },
+  {
+    act: "Cooperatives Act, 2074", ids: ["coop"], stage: "force",
+    summary: "First amendment in force since July 2026, focused on returning savers' money.",
+    events: [
+      { date: "2026-07-10", dateText: "July 2026", title: "Cooperatives (First Amendment) Act, 2083",
+        process: "act", done: 3,
+        changes: [
+          "Government funds may be used to return savings, recovered later by selling the cooperative's assets",
+          "Definition of family and relatives widened",
+          "The regulatory Authority supervises, and may audit, cooperatives mainly doing savings and credit"
+        ],
+        sources: [
+          { label: "Himalayan Times – certified", link: "https://thehimalayantimes.com/nepal/president-paudel-certifies-four-key-bills" }
+        ] }
+    ]
+  }
+];

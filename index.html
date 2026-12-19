@@ -1,5 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
-<title>CA Govinda Tamang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CA Govinda Tamang – Nepal Laws Explained</title>
+<link rel="icon" type="image/jpeg" href="assets/govinda.jpg">
+<link rel="apple-touch-icon" href="assets/govinda.jpg">
+<meta name="theme-color" content="#14213D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CA Govinda Tamang">
+<meta property="og:title" content="Nepal Laws Explained – CA Govinda Tamang">
+<meta property="og:description" content="Free section-wise videos, English translations, summaries and suggested-answer compilations of Nepal's Acts for CAP II, CAP III, banking exams and professionals.">
+<meta property="og:url" content="https://tamanggovinda.com.np/">
+<meta property="og:image" content="https://tamanggovinda.com.np/assets/govinda.jpg">
+<meta name="twitter:card" content="summary">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Section-wise coverage of Nepalese Acts for CA students – CAP III / CA Membership and CAP II / Application Level decks, compilations and quizzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -8,7 +21,7 @@
 <script>window.goatcounter = { path: function () { return location.host + "/" + (location.hash.slice(1) || "home"); } };</script>
 <script data-goatcounter="https://govinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
-/* Layout: sticky top bar → hash-routed views (home, cap-iii, cap-ii, banking, about); content in a 1120px column, cards in auto-fill grids. */
+/* Layout: sticky top bar → hash-routed views (home, cap-iii, cap-ii, beyond-ca, amendments, notices, about; old #banking links open beyond-ca); content in a 1120px column, cards in auto-fill grids. */
 :root{
   --bg:#F6F7FA; --surface:#FFFFFF; --ink:#18213A; --muted:#5B6478; --line:#DDE2EB;
   --navy:#14213D; --crimson:#B3122E; --crimson-soft:#F8E3E7; --gold:#B8862B; --ok:#2E7D4F;
@@ -128,7 +141,26 @@ section+section{margin-top:44px}
 
 .note{font-size:13px;color:var(--muted);margin-top:10px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{background:var(--surface)}
+footer .wrap{padding-block:28px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px 28px}
+footer .fcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+footer .fcol b{color:var(--ink);font-size:14px;margin-bottom:2px}
+footer a{text-decoration:none;color:var(--muted)}
+footer a:hover{color:var(--crimson);text-decoration:underline}
+footer a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* latest uploads – compact list */
+.uploads{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.urow{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 16px}
+.urow+.urow{border-top:1px solid var(--line)}
+.urow .type{font-size:11.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.urow .t{font-weight:600;font-size:15px;margin-top:1px}
+.urow .d{font-size:13px;color:var(--muted);margin-top:2px}
+.urow .meta{margin-top:5px}
+.urow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.urow .btn{padding:7px 12px;font-size:13.5px}
+.urow .btn.dl{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .urow .btn.dl{background:#2B3B63}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .urow .btn.dl{background:#2B3B63}}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;max-width:min(92vw,520px)}
 
 
@@ -184,8 +216,150 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
 .notice p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
 .notice a{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--crimson);text-decoration:none}
 .notice a:hover{text-decoration:underline}
+.notice-more{margin-top:12px}
+
+/* amendment tracker */
+a.band{text-decoration:none;color:var(--ink)}
+a.band:hover{border-color:var(--crimson)}
+a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.amend-band{border-left:4px solid var(--gold)}
+.amend-band .amend-ic{background:var(--navy)}
+:root[data-theme="dark"] .amend-band .amend-ic{background:#2B3B63}
+.amend-band h3{margin-top:2px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stage{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.stage::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stage.force{background:#E3F2E9;color:#1E6B40}
+.stage.ord{background:#FBF0DC;color:#8A5E12}
+.stage.bill{background:#E4EAF6;color:#1F3B73}
+.stage.draft{background:var(--chip);color:var(--muted)}
+.stage.check{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stage.force{background:#16351F;color:#7FD3A0}:root:not([data-theme="light"]) .stage.ord{background:#3A2C10;color:#E9C47A}:root:not([data-theme="light"]) .stage.bill{background:#1C2A4D;color:#A9C0F0}}
+:root[data-theme="dark"] .stage.force{background:#16351F;color:#7FD3A0}
+:root[data-theme="dark"] .stage.ord{background:#3A2C10;color:#E9C47A}
+:root[data-theme="dark"] .stage.bill{background:#1C2A4D;color:#A9C0F0}
+.amends{display:grid;gap:14px;margin-top:16px}
+.amend{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.amend .hd{display:flex;justify-content:space-between;gap:10px 16px;align-items:flex-start;flex-wrap:wrap}
+.amend h3{font-size:19px}
+.amend .trk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.amend .trk span{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.amend .ev-t{margin:14px 0 2px;font-weight:600;font-size:15px}
+.amend .ev-d{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.amend .sum{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:80ch}
+.amend ul.chg{margin:10px 0 0;padding-left:20px;font-size:14.5px}
+.amend ul.chg li+li{margin-top:4px}
+.amend .src{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.amend .src a{color:var(--crimson);font-weight:600;text-decoration:none}
+.amend .src a:hover{text-decoration:underline}
+.amend .src b{font-weight:600;color:var(--muted)}
+.amend details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.amend summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}
+.amend summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.amend .old{padding:6px 0 4px 14px;border-left:3px solid var(--line);margin-top:10px}
+.amend .old .ev-t{margin-top:0}
+/* progress stepper */
+.steps{display:flex;list-style:none;margin:12px 0 0;padding:0;counter-reset:st}
+.steps li{flex:1;position:relative;font-size:12px;color:var(--muted);padding-top:22px;text-align:center;min-width:0;line-height:1.3}
+.steps li::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--line);z-index:1;box-sizing:border-box}
+.steps li::after{content:"";position:absolute;top:10px;left:-50%;width:100%;height:2px;background:var(--line)}
+.steps li:first-child::after{display:none}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.steps li.done::after{background:var(--ok)}
+.steps li.now{color:var(--ink);font-weight:600}
+.steps li.now::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+.steps li.now::after{background:var(--ok)}
+@media (max-width:520px){
+  .steps{flex-direction:column;gap:6px;margin-left:2px}
+  .steps li{text-align:left;padding:0 0 0 24px;font-size:13px}
+  .steps li::before{top:3px;left:0;transform:none}
+  .steps li::after{top:-12px;left:5px;width:2px;height:16px}
+}
+.tbv{margin-top:18px;background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 16px}
+.tbv summary{cursor:pointer;font-weight:600;font-size:14.5px}
+.tbv ul{margin:10px 0 2px;padding-left:20px;color:var(--muted);font-size:14px;columns:2 260px}
+
+/* syllabus switch on course pages */
+.switch{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);flex-wrap:wrap}
+.switch button{font:inherit;font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:9px;border:0;background:transparent;color:var(--muted);cursor:pointer;text-align:left;line-height:1.25}
+.switch button small{display:block;font-weight:500;font-size:12px}
+.switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .switch button[aria-pressed="true"]{background:#2B3B63}
+.switch button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.swnote{font-size:13.5px;color:var(--muted);margin:8px 0 0;max-width:80ch}
+.appl{margin:2px 0 6px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.appl b{color:var(--crimson);font-weight:600}
+.appl i{font-style:normal;font-weight:600;color:var(--ink)}
+/* tracker extras */
+#amend-checked{font-size:14px;color:var(--ink)}
+.parl{margin-top:10px;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:9px 12px}
+.dl{margin-top:10px;font-size:13.5px;color:var(--ink)}
+.dl.soon-dl{color:var(--crimson);font-weight:600}
+.secs{margin:8px 0 0;font-size:13.5px;color:var(--ink);font-family:var(--f-mono)}
+.secs b{font-family:var(--f-body)}
+/* syllabus page */
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;align-items:end}
+.finder label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
+.finder select,.finder input{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.finder select:focus-visible,.finder input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.fd-out{grid-column:1/-1;font-size:15px;background:var(--chip);border-radius:8px;padding:10px 12px}
+.tl-wrap,.mx-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tl,.mx{border-collapse:collapse;width:100%;font-size:13px}
+.tl th,.tl td,.mx th,.mx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+.tl thead th,.mx thead th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;background:var(--surface)}
+.tl th[scope="row"],.mx th[scope="row"]{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--surface);z-index:1;font-weight:600;color:var(--ink)}
+.mx th[scope="row"]{white-space:normal;min-width:200px;max-width:260px}
+.tl td{font-weight:600;min-width:86px}
+.tl td small,.tl th small{display:block;font-size:10.5px;font-weight:600;margin-top:2px}
+.tl td.old,.cell-key.old{background:#E4EAF6;color:#1F3B73}
+.tl td.both,.cell-key.both{background:#FBF0DC;color:#8A5E12}
+.tl td.new,.cell-key.new{background:#E3F2E9;color:#1E6B40}
+:root[data-theme="dark"] .tl td.old,:root[data-theme="dark"] .cell-key.old{background:#1C2A4D;color:#A9C0F0}
+:root[data-theme="dark"] .tl td.both,:root[data-theme="dark"] .cell-key.both{background:#3A2C10;color:#E9C47A}
+:root[data-theme="dark"] .tl td.new,:root[data-theme="dark"] .cell-key.new{background:#16351F;color:#7FD3A0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tl td.old,:root:not([data-theme="light"]) .cell-key.old{background:#1C2A4D;color:#A9C0F0}:root:not([data-theme="light"]) .tl td.both,:root:not([data-theme="light"]) .cell-key.both{background:#3A2C10;color:#E9C47A}:root:not([data-theme="light"]) .tl td.new,:root:not([data-theme="light"]) .cell-key.new{background:#16351F;color:#7FD3A0}}
+.tl .nx{outline:2px solid var(--crimson);outline-offset:-2px}
+.tl thead th.nx{color:var(--crimson)}
+.cell-key{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.optin{margin-top:12px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--crimson);border-radius:8px;padding:10px 14px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.paper{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.paper:hover{border-color:var(--crimson)}
+.paper:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.paper .k{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);grid-row:1}
+.paper .k:nth-of-type(1){grid-column:1}.paper .k:nth-of-type(2){grid-column:3}
+.paper b{font-family:var(--f-display);font-size:17px;grid-row:2}
+.paper b:nth-of-type(1){grid-column:1}.paper b:nth-of-type(2){grid-column:3}
+.paper .arr{grid-column:2;grid-row:1/3;font-size:22px;color:var(--crimson)}
+.paper small{grid-column:1/-1;grid-row:3;margin-top:8px;color:var(--muted);font-size:13px}
+.mx td{text-align:left;min-width:130px}
+.mx td.y{color:var(--ok);font-weight:700}
+.mx td.n{color:var(--muted);text-align:center}
+.mx td small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
+.bdg{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;vertical-align:1px}
+.bdg.new{background:#E3F2E9;color:#1E6B40}.bdg.drop{background:var(--crimson-soft);color:var(--crimson)}
+/* English translations list */
+.trlist{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.trrow{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 16px}
+.trrow+.trrow{border-top:1px solid var(--line)}
+.trrow .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trrow .nm b{font-size:15.5px}
+.trrow .np{font-size:14px;color:var(--muted)}
+.trrow .yr{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.trrow .trk{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.trrow .trk span{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.trrow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.trrow .btn{padding:7px 12px;font-size:13.5px}
+.trrow .btn.dl{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .trrow .btn.dl{background:#2B3B63}
 
 @media (max-width:760px){
+  header.top .wrap{gap:8px}
+  nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;flex:none}
+  .amend{padding:16px}
   .hero{grid-template-columns:1fr}
   .hero-photo{min-height:220px;order:-1}
   .hero-photo::after{background:linear-gradient(0deg,var(--navy) 0%,rgba(20,33,61,0) 45%)}
@@ -196,6 +370,13 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
   .band .btn{grid-column:1/-1}
   .about{grid-template-columns:1fr}
   .about img{max-width:220px}
+  footer .wrap{grid-template-columns:1fr}
+  .urow{grid-template-columns:1fr}
+  .trrow{grid-template-columns:1fr}
+  .trrow .acts{justify-content:flex-start}
+  .switch{display:flex}
+  .switch button{flex:1 1 140px}
+  .urow .acts{justify-content:flex-start}
   nav{margin-left:0}
 }
 @media (prefers-reduced-motion:no-preference){.track,.pill,.btn{transition:border-color .15s,background .15s}}
@@ -206,9 +387,12 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
     <a class="brand" href="#home"><img src="assets/govinda.jpg" alt="CA Govinda Tamang"><span><b>CA Govinda Tamang</b><small>Nepal Laws Explained</small></span></a>
     <nav aria-label="Main">
       <a href="#home">Home</a>
-      <a href="#cap-iii">CAP III / Membership</a>
-      <a href="#cap-ii">CAP II / Application</a>
-      <a href="#banking">Banking Exams</a>
+      <a href="#cap-iii" title="CAP III / CA Membership">CAP III</a>
+      <a href="#cap-ii" title="CAP II / Application Level">CAP II</a>
+      <a href="#beyond-ca" title="Nepal Laws – Beyond CA course">Beyond CA</a>
+      <a href="#translations" title="Unofficial English translations of Nepal Acts">Translations</a>
+      <a href="#amendments">Amendments</a>
+      <a href="#syllabus" title="New syllabus: Application and Advisory Levels">Syllabus</a>
       <a href="#about">About</a>
     </nav>
   </div>
@@ -227,17 +411,32 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
       <div class="tags"><span>Banking</span><span>Corporate</span><span>Finance</span><span>Tax</span><span>Compliance</span></div>
       <div class="btns">
         <a class="btn red" href="https://www.youtube.com/@CAGovinda?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="site-yt-subscribe-hero"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z"/></svg>Subscribe on YouTube</a>
-        <a class="btn ghost" href="#cap-iii">CAP III / Membership</a>
-        <a class="btn ghost" href="#cap-ii">CAP II / Application</a>
-        <a class="btn ghost" href="#banking">Banking Exams</a>
+        <button class="btn ghost" type="button" id="go-tracks">Choose your course ↓</button>
       </div>
     </div>
     <div class="hero-photo"><img src="assets/govinda.jpg" alt=""></div>
   </section>
 
+  <section id="tracks-sec">
+    <div class="sec-head"><div><span class="eyebrow">Choose your track</span><h2>Study by exam level</h2></div></div>
+    <div class="tracks">
+      <a class="track" href="#cap-iii"><span class="k">ICAN · Paper 4 · Corporate Laws</span><h3>CAP III / CA Membership</h3><p>Act-wise materials and an exam corner with master revision and penalties decks. Switch to the Advisory Level view for June 2028.</p><span class="go">Open section →</span></a>
+      <a class="track" href="#cap-ii"><span class="k">ICAN · Paper 3 · Applied Law</span><h3>CAP II / Application Level</h3><p>Act-wise materials and an exam corner with the Last Minute Revision and the MCQ practice quiz – for the Application Level and the old CAP II syllabus.</p><span class="go">Open section →</span></a>
+      <a class="track" href="#beyond-ca"><span class="k">Banking exams · Professionals · Compliance</span><h3>Nepal Laws – Beyond CA course</h3><p>Electronic transactions, payment and settlement, PPP, secured transactions, negotiable instruments and right to information – laws outside the current CA syllabus.</p><span class="go">Open section →</span></a>
+    </div>
+  </section>
+
   <section id="notices-sec" hidden>
-    <div class="sec-head"><div><span class="eyebrow">Notice board</span><h2>Notices and corrections</h2></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Notice board</span><h2>Latest notices</h2></div><a class="btn line" href="#notices" id="all-notices">All notices</a></div>
     <div class="notices" id="notices"></div>
+  </section>
+
+  <section>
+    <a class="band amend-band" href="#amendments">
+      <div class="yt amend-ic"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5V3Zm9 1.5V8h3.5L14 4.5ZM8 12h8v1.6H8V12Zm0 3.4h8V17H8v-1.6Zm0-6.8h4v1.6H8V8.6Z"/></svg></div>
+      <div><span class="eyebrow">Amendment tracker</span><h3 id="amend-teaser">Where every Act stands now</h3><p>Bills in Parliament, ordinances and amendments now in force for the Acts on this site, with what changes and where each one has reached.</p></div>
+      <span class="btn red">Open tracker</span>
+    </a>
   </section>
 
   <section>
@@ -247,30 +446,27 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
 
   <section>
     <div class="sec-head"><div><span class="eyebrow">Updated automatically</span><h2>Latest uploads</h2></div></div>
-    <div class="feature" id="latest-files"></div>
+    <div class="uploads" id="latest-files"></div>
   </section>
 
-  <section>
-    <div class="sec-head"><div><span class="eyebrow">Choose your track</span><h2>Study by exam level</h2></div></div>
-    <div class="tracks">
-      <a class="track" href="#cap-iii"><span class="k">ICAN · Paper 4 · Corporate Laws</span><h3>CAP III / CA Membership</h3><p>Act-wise materials and an exam corner with master revision and penalties decks.</p><span class="go">Open section →</span></a>
-      <a class="track" href="#cap-ii"><span class="k">ICAN · Paper 3 · Applied Law</span><h3>CAP II / Application Level</h3><p>Act-wise materials and an exam corner with the Last Minute Revision and the MCQ practice quiz.</p><span class="go">Open section →</span></a>
-      <a class="track" href="#banking"><span class="k">NRB · Banks · Financial institutions</span><h3>Banking Exams</h3><p>Act-wise materials on NRB, BFI, banking offence, anti-money laundering and payment laws.</p><span class="go">Open section →</span></a>
-    </div>
-  </section>
 </div>
 
 <!-- CAP III -->
 <div data-view="cap-iii" hidden>
   <section>
     <span class="eyebrow">CAP III / CA Membership</span>
-    <h2>Corporate Laws</h2>
+    <h2 id="h-c3">Corporate Laws</h2>
     <p class="lead">Acts are arranged by exam weightage – the most frequently examined first. Each Act has its video, the official Nepali text, an English translation, a summary and a compilation of ICAN suggested answers, RTPs and PEPTs. Every file shows its version and upload date.</p>
     <div class="band" style="margin-top:18px">
       <div class="yt"><svg viewBox="0 0 24 24"><path d="M9.8 15V9l5.8 3-5.8 3Z"/></svg></div>
       <div><h3>CAP III / CA Membership playlist</h3><p>All videos for this level in one playlist.</p></div>
       <a class="btn red" href="#" id="pl-cap3" target="_blank" rel="noopener" data-goatcounter-click="site-yt-playlist-cap3">Watch on YouTube</a>
     </div>
+    <div class="switch" role="group" aria-label="Syllabus" data-sw="c3">
+      <button type="button" aria-pressed="true" data-m="cap3">CAP III <small>current syllabus</small></button>
+      <button type="button" aria-pressed="false" data-m="adv">Advisory Level <small>exams from June 2028</small></button>
+    </div>
+    <p class="swnote" id="swn-c3"></p>
     <div class="tabs" role="tablist" data-tabs="c3">
       <button role="tab" aria-selected="true" data-t="acts">Act-wise materials</button>
       <button role="tab" aria-selected="false" data-t="exam">Exam corner</button>
@@ -290,13 +486,18 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
 <div data-view="cap-ii" hidden>
   <section>
     <span class="eyebrow">CAP II / Application Level</span>
-    <h2>Applied Law</h2>
+    <h2 id="h-c2">Applied Law</h2>
     <p class="lead">Syllabus-aligned material for ICAN Paper 3, arranged in the order of the seven syllabus areas with their exam weighting, plus an MCQ quiz to test yourself.</p>
     <div class="band" style="margin-top:18px">
       <div class="yt"><svg viewBox="0 0 24 24"><path d="M9.8 15V9l5.8 3-5.8 3Z"/></svg></div>
       <div><h3>CAP II / Application Level playlist</h3><p>All videos for this level in one playlist.</p></div>
       <a class="btn red" href="#" id="pl-cap2" target="_blank" rel="noopener" data-goatcounter-click="site-yt-playlist-cap2">Watch on YouTube</a>
     </div>
+    <div class="switch" role="group" aria-label="Syllabus" data-sw="c2">
+      <button type="button" aria-pressed="true" data-m="app">Application Level <small>new syllabus</small></button>
+      <button type="button" aria-pressed="false" data-m="old">CAP II <small>old syllabus · last exam Dec 2027</small></button>
+    </div>
+    <p class="swnote" id="swn-c2"></p>
     <div class="tabs" role="tablist" data-tabs="c2">
       <button role="tab" aria-selected="true" data-t="acts">Act-wise materials</button>
       <button role="tab" aria-selected="false" data-t="exam">Exam corner</button>
@@ -312,17 +513,105 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
   </section>
 </div>
 
-<!-- BANKING -->
-<div data-view="banking" hidden>
+<!-- NEPAL LAWS – BEYOND CA COURSE (was "Banking Exams"; data still lives in window.BANK_ACTS) -->
+<div data-view="beyond-ca" hidden>
   <section>
-    <span class="eyebrow">Banking Exams</span>
-    <h2>Banking Laws</h2>
-    <p class="lead">Act-wise materials for banking and financial-sector exams. Each Act has its video, the official Nepali text, an English translation and a summary. Every file shows its version and upload date.</p>
+    <span class="eyebrow">Nepal Laws – Beyond CA course</span>
+    <h2>Nepal Laws – Beyond CA course</h2>
+    <p class="lead">Act-wise materials on Nepal's laws outside the current CA syllabus – for banking and financial-sector exams, bankers, compliance officers and anyone who works with Nepali law. Each Act has its video, the official Nepali text, an English translation and a summary. Every file shows its version and upload date.</p>
+    <p class="note">Four of these Acts – Electronic Transactions, Payment and Settlement, Public Private Partnership and Investment, and Secured Transactions – join the CA syllabus at the <a href="#syllabus">Advisory Level from June 2028</a>. Banking laws such as the NRB Act, BAFIA, the Money Laundering Prevention Act and the Banking Offence and Punishment Act are under <a href="#cap-iii">CAP III</a>.</p>
     <div class="tools" style="margin-top:18px">
-      <input class="search" id="q-bk" type="search" placeholder="Search an Act, e.g. NRB, Payment" aria-label="Search Banking Acts">
+      <input class="search" id="q-bk" type="search" placeholder="Search an Act, e.g. NRB, Payment" aria-label="Search Beyond CA Acts">
       <div class="filters" id="f-bk" role="group" aria-label="Filter by area"></div>
     </div>
     <div class="grid-acts" id="list-bk"></div>
+  </section>
+</div>
+
+<!-- AMENDMENTS -->
+<div data-view="amendments" hidden>
+  <section>
+    <span class="eyebrow">Amendment tracker</span>
+    <h2>Where every Act stands now</h2>
+    <p class="lead">The current amendment stage of the Acts covered on this site: ordinances waiting for Parliament, bills still being debated, and recent amendments now in force. Each card lists the sections changed, summarises what changes and shows how far the change has progressed. Study materials are updated once a change is final.</p>
+    <p class="note" id="amend-checked"></p>
+    <div class="parl" id="parl"></div>
+    <div class="legend" id="amend-legend"></div>
+    <div class="tools" style="margin-top:14px">
+      <input class="search" id="q-am" type="search" placeholder="Search an Act or keyword, e.g. BAFIA, IPO, Labour" aria-label="Search amendments">
+      <div class="filters" id="f-am" role="group" aria-label="Filter by course"></div>
+    </div>
+    <div class="amends" id="list-am"></div>
+    <details class="tbv" id="am-todo-wrap" hidden><summary>No bill or ordinance pending <span id="am-todo-n"></span></summary><ul id="am-todo"></ul></details>
+    <p class="note">About ordinances: an ordinance has the force of law from the day it is issued. It must be tabled when both Houses of the Federal Parliament next meet, and it lapses unless both Houses approve it within 60 days of that meeting (Article 114 of the Constitution). Always check the latest text on the Nepal Law Commission website before relying on it in an exam answer or at work.</p>
+  </section>
+</div>
+
+<!-- SYLLABUS CHANGE -->
+<div data-view="syllabus" hidden>
+  <section>
+    <span class="eyebrow">New CA syllabus</span>
+    <h2>CAP II → Application, CAP III → Advisory</h2>
+    <p class="lead">ICAN is moving to a new three-level syllabus: Foundation, Application and Advisory. Old and new exams run side by side for a few years. Below: which syllabus you are on, when each exam changes, and which Acts and sections each law paper covers.</p>
+  </section>
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Check yourself</span><h2>Which syllabus am I on?</h2></div></div>
+    <div class="finder">
+      <label>Your level <select id="fd-level"><option value="1">CAP II / Application</option><option value="2" selected>CAP III / Advisory</option><option value="0">CAP I / Foundation</option></select></label>
+      <label>Date you registered for that level <input type="date" id="fd-date"></label>
+      <div class="fd-out" id="fd-out" aria-live="polite"></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Exam sessions</span><h2>When each exam changes</h2></div></div>
+    <div class="legend" id="tl-legend"></div>
+    <div class="tl-wrap"><table class="tl" id="tl"></table></div>
+    <div class="optin" id="optin"></div>
+  </section>
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Law papers</span><h2>Old paper → new paper</h2></div></div>
+    <div class="papers">
+      <a class="paper" href="#cap-ii"><span class="k">CAP II · Paper 3</span><b>Corporate and Other Laws</b><span class="arr">→</span><span class="k">Application · Paper 3</span><b>Applied Law</b><small>First exam December 2026. Old paper's last exam December 2027.</small></a>
+      <a class="paper" href="#cap-iii"><span class="k">CAP III · Paper 4</span><b>Corporate Laws</b><span class="arr">→</span><span class="k">Advisory · Paper 4</span><b>Advanced Law</b><small>First exam June 2028. Old paper's last exam June 2030.</small></a>
+    </div>
+    <p class="note">Application and Advisory split the same Acts by section: Application covers formation, governance and licensing; Advisory covers regulation, offences, mergers, liquidation and resolution, and expects the Application knowledge.</p>
+  </section>
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Applicability</span><h2>Acts and sections in each course</h2></div></div>
+    <div class="tools">
+      <input class="search" id="q-mx" type="search" placeholder="Search an Act, e.g. Companies, Labour" aria-label="Search Acts in the applicability table">
+      <div class="filters" id="f-mx" role="group" aria-label="Show only Acts in"></div>
+    </div>
+    <div class="mx-wrap"><table class="mx" id="mx"></table></div>
+    <p class="note">Sources: <a href="" id="modality-link" target="_blank" rel="noopener">ICAN – Modality of New CA Syllabus</a>; ICAN Tutor Guides for Advanced Law (Advisory) and Applied Law (Application); ICAN study materials for the old CAP II and CAP III law papers. Last checked <span id="mx-checked"></span>. Check ICAN notices before you decide on switching syllabus – the decision cannot be reversed.</p>
+  </section>
+</div>
+
+<!-- UNOFFICIAL ENGLISH TRANSLATIONS -->
+<div data-view="translations" hidden>
+  <section>
+    <span class="eyebrow">Unofficial translations</span>
+    <h2>Unofficial English translations of Nepal Acts</h2>
+    <p class="lead">English translations of the Nepal Acts covered on this site – Companies Act, BAFIA, NRB Act, Labour Act, Insurance Act and more – free to download. The official text is the Nepali version published by the Nepal Law Commission; each row links to it.</p>
+    <div class="tools" style="margin-top:18px">
+      <input class="search" id="q-tr" type="search" placeholder="Search in English or Nepali, e.g. Companies, कम्पनी" aria-label="Search English translations">
+      <div class="filters" id="f-tr" role="group" aria-label="Sort">
+        <button type="button" aria-pressed="true" data-s="az">A–Z</button>
+        <button type="button" aria-pressed="false" data-s="year">By year</button>
+      </div>
+    </div>
+    <div class="trlist" id="list-tr"></div>
+    <p class="note">Translations are unofficial and for study. Where the English and the Nepali text differ, the Nepali text prevails.</p>
+  </section>
+</div>
+
+<!-- NOTICES -->
+<div data-view="notices" hidden>
+  <section>
+    <span class="eyebrow">Notice board</span>
+    <h2>Notices and corrections</h2>
+    <p class="lead">New uploads, corrections to notes and slides, and site updates, newest first.</p>
+    <div class="notices" id="notices-all" style="margin-top:18px"></div>
   </section>
 </div>
 
@@ -344,7 +633,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
         <li>Act summaries</li>
         <li>ICAN suggested answers, RTPs and PEPTs compiled topic-wise</li>
       </ul>
-      <p>The site covers CAP II / Application Level and CAP III / CA Membership Course, and a Banking Exams section for the laws asked in professional banking examinations.</p>
+      <p>The site covers CAP III / CA Membership and the new Advisory Level, CAP II and the new Application Level, and a Nepal Laws – Beyond CA course section for laws outside the current CA syllabus. It also has a free list of unofficial English translations of Nepal Acts, an amendment tracker showing where each Act's amendments stand, and a guide to the new CA syllabus.</p>
       <div class="btns" style="margin-top:16px"><a class="btn red" href="https://www.youtube.com/@CAGovinda?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="site-yt-subscribe-about">Subscribe on YouTube</a></div>
       <h3 style="margin-top:20px">Notes and queries</h3>
       <div class="contact"><code id="mail">govintamang2054@gmail.com</code><button class="btn line" id="copy" type="button">Copy email</button></div>
@@ -353,13 +642,19 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
 </div>
 </main>
 
-<footer><div class="wrap"><span>© 2026 CA Govinda Tamang. Free for personal study.</span></div></footer>
+<footer><div class="wrap">
+  <div class="fcol"><b>CA Govinda Tamang</b><span>Nepal Laws Explained – free section-wise study material on Nepal's Acts.</span><span>© 2026 CA Govinda Tamang. Free for personal study.</span></div>
+  <div class="fcol"><b>Study</b><a href="#cap-iii">CAP III / CA Membership</a><a href="#cap-ii">CAP II / Application Level</a><a href="#beyond-ca">Nepal Laws – Beyond CA course</a><a href="#amendments">Amendment tracker</a><a href="#translations">Unofficial English translations</a><a href="#syllabus">New syllabus guide</a></div>
+  <div class="fcol"><b>Connect</b><a href="https://www.youtube.com/@CAGovinda?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="site-yt-subscribe-footer">YouTube channel</a><a href="https://application-level-mcq-ican.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="site-quiz-footer">Application Level MCQ quiz</a><a href="#notices">Notices and corrections</a><a href="#about">About and contact</a></div>
+</div></footer>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="materials.js"></script>
+<script src="syllabus.js"></script>
 <script>
-const {CAP3_ACTS, CAP3_EXAM, CAP2_ACTS, CAP2_EXAM, PLAYLISTS} = window;
-// Banking cards marked with "from" reuse the CAP III card of that name (video, Nepali link, English, summary) – no compilation.
+const CAP3_ACTS = window.CAP3_ACTS || [], CAP3_EXAM = window.CAP3_EXAM || [], CAP2_ACTS = window.CAP2_ACTS || [], CAP2_EXAM = window.CAP2_EXAM || [], PLAYLISTS = window.PLAYLISTS || {};
+if(!window.CAP3_ACTS) console.warn("materials.js did not load – keep it in the same folder as index.html");
+// Beyond CA cards (window.BANK_ACTS) marked with "from" reuse the CAP III card of that name (video, Nepali link, English, summary) – no compilation.
 const BANK_ACTS = (window.BANK_ACTS || []).map(b => { if(!b.from) return b;
   const src = CAP3_ACTS.find(a => a.name === b.from);
   if(!src) return {name:b.from, area:b.area, soon:true, video:null, bareNp:null, bareEn:null, summary:null};
@@ -396,7 +691,7 @@ function npRows(np, tag){
 function actCard(a, lvl){
   const s = slug(a.name);
   const more = (a.more || []).filter(m=>ytId(m.link)).map(m => `<a class="also" href="https://www.youtube.com/watch?v=${ytId(m.link)}" target="_blank" rel="noopener" data-goatcounter-click="site-yt-${lvl}-${slug(m.label)}">▶ Also watch: ${m.label}${m.date ? " · " + fmt(m.date) : ""}</a>`).join("");
-  return `<article class="acard">${thumb(a,lvl)}<div class="abody"><span class="tagarea">${a.area}</span><h3>${a.name}</h3>${a.covers ? `<p class="covers">${a.covers}</p>` : ""}${more}<div>
+  return `<article class="acard">${thumb(a,lvl)}<div class="abody"><span class="tagarea">${a.area}</span><h3>${a.name}</h3>${a.covers ? `<p class="covers">${a.covers}</p>` : ""}${a.appl ? `<p class="appl">${a.appl}</p>` : ""}${more}<div>
     ${npRows(a.bareNp, `np-${lvl}-${s}`)}
     ${row("Bare Act (English) (Unofficial Translation)","English translation of the Nepali text",a.bareEn,`en-${lvl}-${s}`)}
     ${row("Act Summary","Section-wise summary deck",a.summary,`sum-${lvl}-${s}`)}
@@ -416,18 +711,63 @@ function examCard(m){
   return `<div class="mat">${vid}<span class="type">${m.type}</span><h3>${m.title}</h3><p>${m.desc}</p>${meta ? `<div class="meta">${meta}</div>` : ""}${many}<div class="btns">${btns.join("")}</div></div>`;
 }
 
-// act lists with search + area filter
-function setupList(key, acts, lvl){
-  const areas = ["All", ...new Set(acts.map(a=>a.area))]; let area="All";
-  $(`#f-${key}`).innerHTML = areas.map(a=>`<button type="button" aria-pressed="${a==="All"}" data-a="${a}">${a}</button>`).join("");
+// syllabus applicability (syllabus.js)
+const SYL = (window.SYLLABUS || []).map(x => ({...x, re: new RegExp(x.match, "i")}));
+const sylOf = a => SYL.filter(x => x.matrix !== false && x.re.test(a.name + " " + (a.covers || "")));
+const COURSE = {cap3:"CAP III", adv:"Advisory", cap2old:"Old CAP II", app:"Application", beyond:"Beyond CA"};
+// one line per matched Act: "Advisory: LO2 – ..." (grouped cards name each Act)
+function applLine(a, field, label, missing){
+  const hits = sylOf(a); if(!hits.length) return "";
+  const parts = hits.map(x => { const v = x[field]; const txt = v === true ? "whole Act" : v ? v : missing;
+    return txt ? (hits.length > 1 ? `<span><i>${x.name.replace(/,? \d{4}.*$/,"")}:</i> ${txt}</span>` : `<span>${txt}</span>`) : ""; }).filter(Boolean);
+  return parts.length ? `<b>${label}</b> ${parts.join(" · ")}` : "";
+}
+const chNo = a => Math.min(...sylOf(a).map(x => x.cap2old ? parseInt(String(x.cap2old).replace(/\D+/,""),10) : 99));
+const RAW_BANK = (window.BANK_ACTS || []).filter(b => !b.from);
+const MODES = {
+  c3: {
+    cap3: { title:"Corporate Laws", note:"Current CAP III syllabus – Paper 4 Corporate Laws. Exams on this syllabus continue until June 2030.",
+            acts: () => CAP3_ACTS.map(a => { const h = sylOf(a); return h.length && h.every(x => !x.adv) ? {...a, appl:"<b>Not in the Advisory syllabus</b> <span>(from June 2028)</span>"} : a; }) },
+    adv:  { title:"Advanced Law", note:"Advisory Level – Paper 4 Advanced Law, first exam June 2028. Below is the current material, with the Advisory learning outcome and sections on each card. Four new Acts come from the Beyond CA section; the International Financial Transactions Act and the Financial Intermediary Societies Act are not in the Advisory syllabus. The exam corner still follows the current CAP III paper.",
+            acts: () => [...CAP3_ACTS, ...RAW_BANK].filter(a => sylOf(a).some(x => x.adv))
+                         .map(a => ({...a, appl: applLine(a, "adv", "Advisory:")}))
+                         .sort((x,y) => SYL.indexOf(sylOf(x)[0]) - SYL.indexOf(sylOf(y)[0])) }
+  },
+  c2: {
+    app:  { title:"Applied Law", note:"Application Level – Paper 3 Applied Law, first exam December 2026. Each card shows the learning outcome and sections in the syllabus.",
+            acts: () => CAP2_ACTS.map(a => ({...a, appl: applLine(a, "app", "Syllabus:")})) },
+    old:  { title:"Corporate and Other Laws", note:"Old CAP II syllabus – Paper 3 Corporate and Other Laws, last exam December 2027. The material here follows the Application Level; each card shows the old-syllabus chapter and anything the old paper covers differently. Not covered on this site: World Trade Organization and Nepalese laws (Ch. 13).",
+            acts: () => [...CAP2_ACTS, ...RAW_BANK].filter(a => sylOf(a).some(x => x.cap2old))
+                         .map(a => ({...a, area: a.area.replace(/^\d+\.\s*/,"").replace(/\s*·.*$/,""), appl: applLine(a, "cap2old", "Old CAP II:", "not in the old syllabus")}))
+                         .sort((x,y) => chNo(x) - chNo(y)) }
+  }
+};
+const store = { get: k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set: (k,v) => { try { localStorage.setItem(k,v); } catch(e){} } };
+
+// act lists with search + area filter; getActs is re-read whenever the syllabus switch changes
+function setupList(key, getActs, lvl){
+  let area = "All";
+  const filters = () => { const areas = ["All", ...new Set(getActs().map(a=>a.area))]; if(!areas.includes(area)) area = "All";
+    $(`#f-${key}`).innerHTML = areas.map(a=>`<button type="button" aria-pressed="${a===area}" data-a="${a}">${a}</button>`).join(""); };
   const draw = () => { const q=$(`#q-${key}`).value.trim().toLowerCase();
-    const rows = acts.filter(a=>(area==="All"||a.area===area) && (a.name + " " + (a.covers||"")).toLowerCase().includes(q));
+    const rows = getActs().filter(a=>(area==="All"||a.area===area) && (a.name + " " + (a.covers||"")).toLowerCase().includes(q));
     $(`#list-${key}`).innerHTML = rows.length ? rows.map(a=>actCard(a,lvl)).join("") : `<div class="empty">No Act matches “${q}”. Try a shorter word, like “bank”.</div>`; };
   $(`#f-${key}`).addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; area=b.dataset.a; $$(`#f-${key} button`).forEach(x=>x.setAttribute("aria-pressed", x===b)); draw(); });
-  $(`#q-${key}`).addEventListener("input", draw); draw();
+  $(`#q-${key}`).addEventListener("input", draw); filters(); draw();
+  return () => { filters(); draw(); };
+}
+function setupSwitch(key, lvl){
+  const modes = MODES[key], first = Object.keys(modes)[0];
+  let mode = modes[store.get("gt-sw-"+key)] ? store.get("gt-sw-"+key) : first;
+  const refresh = setupList(key, () => modes[mode].acts(), lvl);
+  const show = () => { $$(`[data-sw="${key}"] button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
+    $(`#swn-${key}`).textContent = modes[mode].note; $(`#h-${key}`).textContent = modes[mode].title; refresh(); };
+  $(`[data-sw="${key}"]`).addEventListener("click", e => { const b = e.target.closest("button"); if(!b || b.dataset.m === mode) return; mode = b.dataset.m; store.set("gt-sw-"+key, mode); show(); });
+  show();
 }
 $("#pl-cap3").href=PLAYLISTS.cap3; $("#pl-cap2").href=PLAYLISTS.cap2;
-setupList("c3", CAP3_ACTS, "cap3"); setupList("c2", CAP2_ACTS, "cap2"); setupList("bk", BANK_ACTS, "bank");
+setupSwitch("c3", "cap3"); setupSwitch("c2", "cap2");
+setupList("bk", () => BANK_ACTS.map(a => ({...a, appl: [applLine(a, "adv", "Advisory Level from June 2028:"), applLine(a, "cap2old", "Old CAP II:")].filter(Boolean).join("<br>")})), "bank");
 $("#exam-c3").innerHTML = CAP3_EXAM.map(examCard).join("");
 $("#exam-c2").innerHTML = CAP2_EXAM.map(examCard).join("");
 
@@ -439,9 +779,9 @@ $$("[data-tabs]").forEach(tl => tl.addEventListener("click", e => { const b=e.ta
 // latest uploads (automatic, newest first; only items that have a PDF)
 const LABEL = {bareEn:"Bare Act (English) (Unofficial Translation)", summary:"Act Summary", comp:"Suggested Answers / RTP / PEPT"};
 const files = [];
-[[CAP3_ACTS,"CAP III","#cap-iii"],[CAP2_ACTS,"CAP II","#cap-ii"]].forEach(([acts,lvl,jump]) => acts.forEach(a => Object.keys(LABEL).forEach(k => [].concat(a[k] || []).forEach(f => { if(f && f.file) files.push({type:`${lvl} · ${LABEL[k]}`, kind:k, lvl, jump, title:f.label || a.name, desc:"", ...f}); }))));
+[[CAP3_ACTS,"CAP III","#cap-iii"],[CAP2_ACTS,"CAP II","#cap-ii"],[(window.BANK_ACTS||[]).filter(b=>!b.from),"Beyond CA","#beyond-ca"]].forEach(([acts,lvl,jump]) => acts.forEach(a => Object.keys(LABEL).forEach(k => [].concat(a[k] || []).forEach(f => { if(f && f.file) files.push({type:`${lvl} · ${LABEL[k]}`, kind:k, lvl, jump, title:f.label || a.name, desc:"", ...f}); }))));
 [[CAP3_EXAM,"CAP III","#cap-iii"],[CAP2_EXAM,"CAP II","#cap-ii"]].forEach(([ex,lvl,jump]) => ex.forEach(m => {
-  if(m.file && m.date) files.push({...m, type:`${lvl} · ${m.type}`});
+  if(m.file && m.date) files.push({...m, lvl, jump, type:`${lvl} · ${m.type}`});
   (m.files || []).forEach((f,i) => { if(f.file && f.date) files.push({type:`${lvl} · ${m.type}`, kind:`exam-${i}-${slug(m.title)}`, lvl, jump, title:`${m.title} – ${f.label}`, desc:"", ...f}); }); }));
 files.sort((x,y)=>y.date.localeCompare(x.date));
 const latest = [], seen = new Set();
@@ -449,30 +789,175 @@ files.forEach(m => { if(!m.kind){ latest.push(m); return; }
   const key = m.lvl+m.kind+m.date; if(seen.has(key)) return; seen.add(key);
   const same = files.filter(x=>x.kind===m.kind && x.lvl===m.lvl && x.date===m.date);
   latest.push(same.length > 1 ? {...m, title:`${LABEL[m.kind]} – ${same.length} PDFs`, desc:`Added for: ${same.map(x=>x.title.split(",")[0]).join(", ")}.`, group:true} : m); });
-$("#latest-files").innerHTML = latest.length ? latest.slice(0,6).map(m => m.kind
-  ? `<div class="mat"><span class="type">${m.type}</span><h3>${m.title}</h3>${m.desc ? `<p>${m.desc}</p>` : ""}<div class="meta"><span>${m.version}</span><span>${fmt(m.date)}</span><span>PDF</span></div><div class="btns">${m.group ? "" : `<a class="btn dl" href="${href(m)}" download data-dl data-goatcounter-click="site-dl-latest-${slug(m.title)}">Download PDF</a>`}<a class="btn line" href="${m.jump}">Open ${m.lvl}</a></div></div>`
-  : examCard(m)).join("") : `<div class="empty">New PDFs will appear here as soon as they are uploaded.</div>`;
+const uploadRow = m => {
+  const dl = (!m.group && m.file) ? `<a class="btn dl" href="${href(m)}" download data-dl data-goatcounter-click="site-dl-latest-${slug(m.title)}">Download PDF</a>` : "";
+  const vid = (m.video && ytId(m.video.link)) ? `<a class="btn line" href="https://www.youtube.com/watch?v=${ytId(m.video.link)}" target="_blank" rel="noopener" data-goatcounter-click="site-yt-latest-${slug(m.title)}">Watch video</a>` : "";
+  const open = m.jump ? `<a class="btn line" href="${m.jump}">Open ${m.lvl}</a>` : "";
+  const meta = m.file || m.version ? `<div class="meta">${m.version ? `<span>${m.version}</span>` : ""}<span>${fmt(m.date)}</span><span>PDF</span></div>` : "";
+  return `<div class="urow"><div><span class="type">${m.type}</span><div class="t">${m.title}</div>${m.desc ? `<div class="d">${m.desc}</div>` : ""}${meta}</div><div class="acts">${vid}${dl}${open}</div></div>`; };
+$("#latest-files").innerHTML = latest.length ? latest.slice(0,6).map(uploadRow).join("") : `<div class="empty">New PDFs will appear here as soon as they are uploaded.</div>`;
+$("#go-tracks").addEventListener("click", () => $("#tracks-sec").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}));
 
 // latest videos (automatic, newest first, from all Act videos and exam-corner videos)
 const vids = [];
-[[CAP3_ACTS,"CAP III"],[CAP2_ACTS,"CAP II"]].forEach(([acts,lvl]) => acts.forEach(a => {
+[[CAP3_ACTS,"CAP III"],[CAP2_ACTS,"CAP II"],[RAW_BANK,"Beyond CA"]].forEach(([acts,lvl]) => acts.forEach(a => {
   if(a.video && ytId(a.video.link)) vids.push({name:a.name, video:a.video, lvl});
   (a.more||[]).forEach(m => { if(ytId(m.link)) vids.push({name:m.label, video:m, lvl}); }); }));
 [[CAP3_EXAM,"CAP III"],[CAP2_EXAM,"CAP II"]].forEach(([ex,lvl]) => ex.forEach(m => { if(m.video && ytId(m.video.link)) vids.push({name:m.title, video:m.video, lvl}); }));
 vids.sort((x,y)=>(y.video.date||"").localeCompare(x.video.date||""));
 $("#latest-vids").innerHTML = vids.slice(0,4).map(a=>`<div class="vid">${thumb(a,"home")}<span>${a.name}</span><small>${a.lvl}${a.video.date?" · "+fmt(a.video.date):""}</small></div>`).join("");
 
-// notices (newest first, latest 5; "New" for 7 days)
-const NOTICES = (window.NOTICES || []).filter(n => n && n.title).sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
+// notices (newest first): home page shows the latest HOME_NOTICES, the Notices tab shows all; "New" for 7 days
+const HOME_NOTICES = 2;
+const NOTICES = (window.NOTICES || []).filter(n => n && n.title).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+const fresh = d => d && (Date.now() - new Date(d+"T00:00:00")) < 7*864e5;
+const noticeCard = n => `<article class="notice"><div class="top"><time>${fmt(n.date)}</time>${fresh(n.date) ? '<span class="new">New</span>' : ""}</div><h3>${n.title}</h3>${n.text ? `<p>${n.text}</p>` : ""}${n.link ? `<a href="${n.link}"${/^https?:/.test(n.link) ? ' target="_blank" rel="noopener"' : ""} data-goatcounter-click="site-notice-${slug(n.title)}">${n.linkText || "Open"} →</a>` : ""}</article>`;
 if(NOTICES.length){
-  const fresh = d => d && (Date.now() - new Date(d+"T00:00:00")) < 7*864e5;
-  $("#notices").innerHTML = NOTICES.map(n => `<article class="notice"><div class="top"><time>${fmt(n.date)}</time>${fresh(n.date) ? '<span class="new">New</span>' : ""}</div><h3>${n.title}</h3>${n.text ? `<p>${n.text}</p>` : ""}${n.link ? `<a href="${n.link}"${/^https?:/.test(n.link) ? ' target="_blank" rel="noopener"' : ""} data-goatcounter-click="site-notice-${slug(n.title)}">${n.linkText || "Open"} →</a>` : ""}</article>`).join("");
+  $("#notices").innerHTML = NOTICES.slice(0, HOME_NOTICES).map(noticeCard).join("");
+  $("#all-notices").textContent = `All notices (${NOTICES.length})`;
   $("#notices-sec").hidden = false;
 }
+$("#notices-all").innerHTML = NOTICES.length ? NOTICES.map(noticeCard).join("") : `<div class="empty">No notices yet.</div>`;
 
-// routing
-const VIEWS=["home","cap-iii","cap-ii","banking","about"];
-function route(){ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+// amendment tracker
+const STAGES = {
+  ord:   {label:"Ordinance – awaiting Parliament", cls:"ord"},
+  bill:  {label:"Bill in Parliament",             cls:"bill"},
+  force: {label:"In force",                       cls:"force"},
+  draft: {label:"Draft / proposal",               cls:"draft"},
+  check: {label:"Status to be confirmed",         cls:"check"}
+};
+const PROCESS = {
+  bill:      ["Registered", "General discussion", "Committee", "Committee report", "Passed by HoR", "Passed by National Assembly", "Authenticated"],
+  ordinance: ["Ordinance issued", "Tabled in both Houses", "Approved by both Houses", "Replacement Act authenticated"],
+  act:       ["Passed by both Houses", "Authenticated", "In force"],
+  draft:     ["Draft published", "Approved by Cabinet", "Registered in Parliament"]
+};
+const PARL = window.PARLIAMENT || {};
+const addDays = (d, n) => { const x = new Date(d+"T00:00:00"); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
+const todayISO = () => { const t = new Date(); return new Date(t.getTime() - t.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const stageChip = s => { const x = STAGES[s] || STAGES.check; return `<span class="stage ${x.cls}">${x.label}</span>`; };
+function stepper(ev){
+  const steps = PROCESS[ev.process]; if(!steps) return "";
+  const done = Math.max(0, Math.min(ev.done ?? 0, steps.length));
+  return `<ol class="steps" aria-label="Progress: ${done} of ${steps.length} steps complete">${steps.map((s,i) => `<li class="${i < done ? "done" : i === done ? "now" : ""}">${s}</li>`).join("")}</ol>`;
+}
+function deadline(ev){
+  if(ev.process !== "ordinance" || (ev.done ?? 0) >= 3) return "";
+  if(!PARL.sitting || (ev.issued && PARL.sitting < ev.issued)) return `<div class="dl">60-day deadline: starts when both Houses next meet.</div>`;
+  const d = addDays(PARL.sitting, 60), left = Math.round((new Date(d+"T00:00:00") - new Date(todayISO()+"T00:00:00"))/864e5);
+  return left >= 0 ? `<div class="dl ${left <= 15 ? "soon-dl" : ""}">Must be approved by both Houses by <b>${fmt(d)}</b> – ${left} day${left===1?"":"s"} left.</div>`
+                   : `<div class="dl soon-dl">60-day deadline passed on ${fmt(d)} – check whether the replacement Act was passed.</div>`;
+}
+function eventHtml(ev){
+  const chg = (ev.changes || []).length ? `<ul class="chg">${ev.changes.map(c => `<li>${c}</li>`).join("")}</ul>` : "";
+  const src = (ev.sources || []).length ? `<div class="src"><b>Sources:</b>${ev.sources.map(s => `<a href="${s.link}" target="_blank" rel="noopener">${s.label}</a>`).join("")}</div>` : "";
+  const secs = ev.sections ? `<p class="secs"><b>Sections:</b> ${ev.sections}</p>` : "";
+  return `<div class="ev-t">${ev.title}</div>${ev.date ? `<div class="ev-d">${ev.process === "ordinance" ? "Issued " : ""}${ev.dateText || fmt(ev.date)}</div>` : ""}${stepper(ev)}${deadline(ev)}${ev.summary ? `<p class="sum">${ev.summary}</p>` : ""}${secs}${chg}${src}`;
+}
+const amendTracks = a => { const ids = a.ids || []; const out = new Set();
+  SYL.filter(x => ids.includes(x.id)).forEach(x => Object.keys(COURSE).forEach(k => { if(x[k]) out.add(COURSE[k]); })); return [...out]; };
+function amendCard(a){
+  const [now, ...older] = a.events || [];
+  return `<article class="amend" id="am-${slug(a.act)}"><div class="hd"><div><h3>${a.act}</h3><div class="trk">${amendTracks(a).map(t => `<span>${t}</span>`).join("")}</div></div>${stageChip(a.stage)}</div>
+    ${a.summary ? `<p class="sum">${a.summary}</p>` : ""}
+    ${now ? eventHtml(now) : ""}
+    ${older.length ? `<details><summary>Earlier changes (${older.length})</summary>${older.map(e => `<div class="old">${eventHtml(e)}</div>`).join("")}</details>` : ""}
+  </article>`;
+}
+(function setupAmendments(){
+  const ORDER = ["ord","bill","force","draft","check"];
+  const latest = a => (a.events && a.events[0] && a.events[0].date) || "";
+  const list = (window.AMENDMENTS || []).filter(a => a && a.act && a.events && a.events.length)
+    .sort((x,y) => ORDER.indexOf(x.stage) - ORDER.indexOf(y.stage) || latest(y).localeCompare(latest(x)));
+  if(window.AMENDMENTS_CHECKED) $("#amend-checked").innerHTML = `<b>Status as on ${new Date(window.AMENDMENTS_CHECKED+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</b> – to be revised as later updates come in. Ordinances and bills are listed first.`;
+  $("#parl").innerHTML = `<b>Parliament:</b> ${PARL.sitting ? `both Houses met on ${fmt(PARL.sitting)}. Ordinances issued before then must be approved by ${fmt(addDays(PARL.sitting, 60))}.` : (PARL.note || "Both Houses have not met since these ordinances were issued.")}`;
+  $("#amend-legend").innerHTML = ORDER.filter(s => list.some(a => a.stage === s)).map(stageChip).join("");
+  const moving = list.filter(a => a.stage === "bill" || a.stage === "ord").length;
+  if(list.length) $("#amend-teaser").textContent = `${moving} Acts with an ordinance or bill now before Parliament`;
+  const tracks = ["All", ...Object.values(COURSE).filter(c => list.some(a => amendTracks(a).includes(c)))]; let tr = "All";
+  $("#f-am").innerHTML = tracks.map(t => `<button type="button" aria-pressed="${t==="All"}" data-a="${t}">${t}</button>`).join("");
+  const text = a => [a.act, a.summary, ...(a.events||[]).flatMap(e => [e.title, e.summary, e.sections, ...(e.changes||[])])].join(" ").toLowerCase();
+  const draw = () => { const q = $("#q-am").value.trim().toLowerCase();
+    const rows = list.filter(a => (tr === "All" || amendTracks(a).includes(tr)) && text(a).includes(q));
+    $("#list-am").innerHTML = rows.length ? rows.map(amendCard).join("") : `<div class="empty">No Act matches “${q}”. Try a shorter word, like “bank”.</div>`; };
+  $("#f-am").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; tr = b.dataset.a; $$("#f-am button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(); });
+  $("#q-am").addEventListener("input", draw); draw();
+  const tracked = new Set(list.flatMap(a => a.ids || []));
+  const none = SYL.filter(x => x.matrix !== false && x.year && !tracked.has(x.id) && Object.keys(COURSE).some(k => x[k]));
+  if(none.length){ $("#am-todo").innerHTML = none.map(x => `<li>${x.name}</li>`).join(""); $("#am-todo-n").textContent = `(${none.length} Acts)`; $("#am-todo-wrap").hidden = false; }
+})();
+
+// English translations list (built from every card's English PDF, matched to syllabus.js)
+(function setupTranslations(){
+  const rows = new Map();
+  const put = (text, en, np) => { if(!en || !en.file) return; const e = SYL.find(x => x.re.test(text)); if(!e) return;
+    const cur = rows.get(e.id); if(!cur || (en.date||"") > (cur.en.date||"")) rows.set(e.id, {e, en, np: np || (cur && cur.np)}); else if(np && !cur.np) cur.np = np; };
+  [CAP3_ACTS, CAP2_ACTS, RAW_BANK].forEach(list => list.forEach(a => {
+    const en = a.bareEn, np = a.bareNp;
+    if(Array.isArray(en)) en.forEach((x,i) => put(x.label || a.name, x, Array.isArray(np) && np.length === en.length ? np[i] : null));
+    else put(a.name, en, Array.isArray(np) ? null : np);
+  }));
+  const ad = y => y ? `${y-57}/${String(y-56).slice(-2)}` : "";
+  let sort = "az";
+  const tags = e => Object.keys(COURSE).filter(k => e[k]).map(k => `<span>${COURSE[k]}</span>`).join("");
+  const draw = () => { const q = $("#q-tr").value.trim().toLowerCase();
+    const list = [...rows.values()].filter(r => (r.e.name + " " + r.e.np).toLowerCase().includes(q))
+      .sort((x,y) => sort === "year" ? (x.e.year - y.e.year) || x.e.name.localeCompare(y.e.name) : x.e.name.localeCompare(y.e.name));
+    $("#list-tr").innerHTML = list.length ? list.map(r => `<div class="trrow"><div class="nm"><b>${r.e.name}</b><span class="np" lang="ne">${r.e.np}</span><span class="yr">${r.e.year} BS · ${ad(r.e.year)} AD</span><span class="trk">${tags(r.e)}</span></div>
+      <div class="acts"><a class="btn dl" href="${href(r.en)}" download data-dl data-goatcounter-click="site-dl-translation-${r.e.id}">English PDF</a>${r.np && r.np.link ? `<a class="btn line" href="${r.np.link}" target="_blank" rel="noopener" data-goatcounter-click="site-np-translation-${r.e.id}">Official Nepali</a>` : ""}<span class="meta"><span>${r.en.version}</span><span>${fmt(r.en.date)}</span></span></div></div>`).join("")
+      : `<div class="empty">No Act matches “${q}”.</div>`; };
+  $("#f-tr").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; sort = b.dataset.s; $$("#f-tr button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(); });
+  $("#q-tr").addEventListener("input", draw); draw();
+})();
+
+// syllabus change page
+(function setupSyllabus(){
+  const I = window.SYLLABUS_INFO; if(!I) return;
+  const LBL = {old:"Old only", both:"Old and new", new:"New only"};
+  $("#tl-legend").innerHTML = Object.entries(LBL).map(([k,v]) => `<span class="cell-key ${k}">${v}</span>`).join("");
+  // next exam session: first week of June / December
+  const t = new Date(todayISO()+"T00:00:00"), y = t.getFullYear(), m = t.getMonth()+1, d = t.getDate();
+  const next = (m < 6 || (m === 6 && d <= 7)) ? `Jun ${y}` : (m < 12 || d <= 7) ? `Dec ${y}` : `Jun ${y+1}`;
+  $("#tl").innerHTML = `<thead><tr><th scope="col">Level</th>${I.sessions.map(s => `<th scope="col" class="${s===next?"nx":""}">${s}${s===next?"<small>next exam</small>":""}</th>`).join("")}</tr></thead><tbody>${
+    I.levels.map(L => `<tr><th scope="row">${L.name}</th>${L.grid.map((g,i) => { const s = I.sessions[i];
+      const mark = s === L.firstNew ? "First new" : s === L.lastOld ? "Last old" : "";
+      return `<td class="${g} ${s===next?"nx":""}" title="${s}: ${LBL[g]}">${LBL[g]}${mark ? `<small>${mark}</small>` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody>`;
+  // next opt-in window
+  const wins = []; for(let yy = y; yy <= y+1; yy++){ const feb = new Date(yy,2,0).getDate();
+    wins.push({from:`${yy}-02-16`, to:`${yy}-02-${feb}`, label:`16–${feb} February ${yy}`, exam:`June ${yy}`},
+              {from:`${yy}-08-16`, to:`${yy}-08-31`, label:`16–31 August ${yy}`, exam:`December ${yy}`}); }
+  const today = todayISO(), w = wins.find(x => x.to >= today);
+  $("#optin").innerHTML = `<b>${w.from <= today ? "Option window open now" : "Next option window"}: ${w.label}</b> – for the ${w.exam} exams. Students registered under the old syllabus can choose to sit the new one; ICAN publishes the notice on the first day of the window. <strong>The choice cannot be reversed</strong>: if you switch and do not pass, you cannot go back to the old syllabus at that level.`;
+  // finder
+  const out = () => { const L = I.levels[+$("#fd-level").value], v = $("#fd-date").value;
+    const newName = L.name.split("→")[1].trim(), oldName = L.name.split("→")[0].trim();
+    if(!v){ $("#fd-out").innerHTML = `Pick the date you registered for ${oldName} / ${newName}.`; return; }
+    $("#fd-out").innerHTML = v >= L.regFrom
+      ? `<b>New syllabus – ${newName}.</b> You registered on or after ${fmt(L.regFrom)}, so you sit the ${newName} exams (first held ${L.firstNew}).`
+      : `<b>Old syllabus – ${oldName}.</b> You registered before ${fmt(L.regFrom)}. Old-syllabus exams continue until <b>${L.lastOld}</b> (${L.attempts} sittings where both run). After that only ${newName} is examined. You may opt in to ${newName} for any sitting from ${L.firstNew} – the choice is final.`; };
+  $("#fd-level").addEventListener("change", out); $("#fd-date").addEventListener("input", out); out();
+  // applicability table
+  $("#modality-link").href = I.modality; $("#mx-checked").textContent = fmt(I.checked);
+  const cols = ["cap3","adv","cap2old","app","beyond"], HEAD = {cap3:"CAP III (current)", adv:"Advisory (Jun 2028)", cap2old:"CAP II (old)", app:"Application", beyond:"Beyond CA"};
+  let f = "All";
+  $("#f-mx").innerHTML = ["All", ...cols].map(c => `<button type="button" aria-pressed="${c==="All"}" data-c="${c}">${c==="All" ? "All" : COURSE[c]}</button>`).join("");
+  const cell = v => v === true ? `<td class="y">✓</td>` : v ? `<td class="y">✓<small>${v}</small></td>` : `<td class="n">–</td>`;
+  const badge = x => x.adv && !x.cap3 && /new/.test(x.adv) ? `<span class="bdg new">New in Advisory</span>` : x.cap3 && !x.adv ? `<span class="bdg drop">Not in Advisory</span>` : "";
+  const draw = () => { const q = $("#q-mx").value.trim().toLowerCase();
+    const rows = SYL.filter(x => x.matrix !== false && (f === "All" || x[f]) && (x.name + " " + x.np).toLowerCase().includes(q));
+    $("#mx").innerHTML = `<thead><tr><th scope="col">Act</th>${cols.map(c => `<th scope="col">${HEAD[c]}</th>`).join("")}</tr></thead><tbody>${
+      rows.map(x => `<tr><th scope="row">${x.name}${badge(x)}</th>${cols.map(c => cell(x[c])).join("")}</tr>`).join("") ||
+      `<tr><td colspan="6" class="n">No Act matches “${q}”.</td></tr>`}</tbody>`; };
+  $("#f-mx").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; f = b.dataset.c; $$("#f-mx button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(); });
+  $("#q-mx").addEventListener("input", draw); draw();
+})();
+
+// routing (old #banking links still work and open the Beyond CA section)
+const VIEWS=["home","cap-iii","cap-ii","beyond-ca","translations","amendments","syllabus","notices","about"];
+const ALIAS={banking:"beyond-ca"};
+function route(){ const h=location.hash.slice(1); if(ALIAS[h]){ history.replaceState(null,"","#"+ALIAS[h]); }
+  const v=VIEWS.includes(ALIAS[h]||h)?(ALIAS[h]||h):"home";
   $$("[data-view]").forEach(el=>el.hidden=el.dataset.view!==v);
   $$("nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0,0);
