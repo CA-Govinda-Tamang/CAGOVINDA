@@ -514,6 +514,7 @@ window.PLAYLISTS = {
 //       "ordinance" → Ordinance issued, Tabled in both Houses, Approved by both Houses, Replacement Act authenticated
 //       "act"       → Passed by both Houses, Authenticated, In force
 //     issued:   for ordinances, the date of issue (used for the 60-day deadline)
+//     status:   status exactly as in the tracker Excel (e.g. "Discussion in Committee")
 //     sections: sections added / changed (from the tracker)
 //     dateText (optional) replaces the formatted date, e.g. "July 2026".
 //
@@ -521,6 +522,7 @@ window.PLAYLISTS = {
 // meeting of both Houses after it was issued (Article 114 of the Constitution). When the Houses
 // meet, put that date in PARLIAMENT.sitting – every ordinance card then shows its deadline.
 window.PARLIAMENT = {
+  showDeadline: false, // true = show the 60-day deadline on ordinance cards (needs "sitting")
   sitting: null,      // e.g. "2026-12-23" once both Houses have actually met
   note: "Both Houses have been called to meet on 23 December 2026. The 60-day period starts from the first meeting of both Houses."
 };
@@ -531,7 +533,7 @@ window.AMENDMENTS = [
     summary: "Tighter rules on bank ownership and related-party lending.",
     events: [
       { date: "2026-12-09", issued: "2026-12-09", title: "Ordinance to Amend Some Nepal Acts relating to Finance, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         sections: "2(cha) – 2% changed to 1%; 2(kana) replaced; 52 replaced; 55 – (2A) added, (3A) replaced, (3B)–(3E) added; 57 – (5A), (8A)–(8D) added; 112 replaced",
         changes: [
           "Significant shareholder threshold lowered from 2% to 1% of a bank's shares",
@@ -550,7 +552,7 @@ window.AMENDMENTS = [
     summary: "New investment products, NRN trading and SEBON powers over IPO eligibility.",
     events: [
       { date: "2026-12-09", issued: "2026-12-09", title: "Ordinance to Amend Some Nepal Acts relating to Finance, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         sections: "2(ta1), 29A, 35A, 75A, 75B and 109A added",
         changes: [
           "Specialised investment funds (private equity, venture capital, hedge funds) defined; foreign investors may invest and repatriate proceeds",
@@ -568,7 +570,7 @@ window.AMENDMENTS = [
     summary: "Premium share issues allowed after a Supreme Court ruling, plus ownership caps and new reinsurance options.",
     events: [
       { date: "2026-12-09", issued: "2026-12-09", title: "Ordinance to Amend Some Nepal Acts relating to Finance, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         sections: "2(ga), 2(sa) replaced; 6(1) – (c1) and (f) added; 6(2)(f) wording; 8(1)(a), 25(3), 27(1)(tha), 34, 35, 45, 46, 49, 50, 57, 59, 62 changed; 81A added; 82, 85, 92, 101 changed",
         changes: [
           "Shares may be issued at face value or at a price approved by SEBON – follows the July 2026 Supreme Court ruling that premium issues were not allowed",
@@ -591,7 +593,7 @@ window.AMENDMENTS = [
     summary: "Second amendment in force since July 2026; a further ordinance in December 2026 tightens bidding rules.",
     events: [
       { date: "2026-12-08", issued: "2026-12-08", title: "Ordinance to Amend Some Nepal Acts relating to Good Governance, Public Procurement and Investment, for Investment Facilitation and Infrastructure Development, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         sections: "2(jha1); 4A(4) and (5) added; 8, 10, 12, 13, 25, 26, 52B, 55, 57, 59, 65, 66A, 74 changed",
         changes: [
           "Price adjustment allowed for construction materials; independently implementable phases can be tendered separately",
@@ -615,7 +617,7 @@ window.AMENDMENTS = [
     summary: "Same December 2026 ordinance as the Public Procurement Act. This Act joins the Advisory syllabus from June 2028.",
     events: [
       { date: "2026-12-08", issued: "2026-12-08", title: "Ordinance to Amend Some Nepal Acts relating to Good Governance, Public Procurement and Investment, for Investment Facilitation and Infrastructure Development, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         changes: [
           "Definition of \"infrastructure\" in Section 2 replaced, widening the projects that can be done as PPP",
           "Statutory basis for project licences, lender direct agreements and hybrid annuity financing",
@@ -631,7 +633,7 @@ window.AMENDMENTS = [
     summary: "Minimum wage and social security extended to part-time and probationary workers.",
     events: [
       { date: "2026-12-08", issued: "2026-12-08", title: "Ordinance to Amend Some Nepal Acts relating to Labour and Foreign Employment, for Investment Facilitation and Infrastructure Development, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         sections: "10A and 13A added; 58, 59 and 131 changed",
         changes: [
           "New Section 10A: minimum wage and social security mandatory for part-time and probationary workers",
@@ -647,7 +649,7 @@ window.AMENDMENTS = [
     summary: "Part of the Application Level employment Acts (s.3–10).",
     events: [
       { date: "2026-12-08", issued: "2026-12-08", title: "Contribution-Based Social Security (First Amendment) Ordinance, 2083",
-        process: "ordinance", done: 1,
+        process: "ordinance", done: 1, status: "Authenticated – issued as ordinance, awaiting Parliament",
         changes: [
           "Enrolment in the Social Security Fund mandatory for workers in all sectors",
           "Contribution base set at no less than 60% of remuneration"
@@ -661,9 +663,9 @@ window.AMENDMENTS = [
     act: "Nepal Rastra Bank Act, 2058", ids: ["nrb"], stage: "bill",
     summary: "Broad rewrite of the central bank law: autonomy, digital currency, shorter terms for the top leadership and a wider supervisory reach.",
     events: [
-      { date: "2026-09-16", title: "Nepal Rastra Bank (Third Amendment) Bill, 2083",
-        process: "bill", done: 4,
-        summary: "Tabled in the House of Representatives in June 2026. The Finance Committee passed its report on 16 September 2026; the bill still needs votes in both Houses.",
+      { date: "", title: "Nepal Rastra Bank (Third Amendment) Bill, 2083",
+        process: "bill", done: 2, status: "Discussion in Committee",
+        summary: "Tabled in the House of Representatives in June 2026 and under discussion in the Finance Committee. It still needs votes in both Houses.",
         changes: [
           "Digital currency issued by NRB brought within the legal meaning of currency",
           "Committee version cuts the term of the Governor, Deputy Governors and board directors from five years to three",
@@ -679,7 +681,7 @@ window.AMENDMENTS = [
     act: "Payment and Settlement Act, 2075", ids: ["pns"], stage: "bill",
     summary: "Joins the Advisory syllabus from June 2028.",
     events: [
-      { date: "", title: "Payment and Settlement (First Amendment) Bill, 2083", process: "bill", done: 2,
+      { date: "", title: "Payment and Settlement (First Amendment) Bill, 2083", process: "bill", done: 2, status: "Discussion in Committee",
         summary: "Under discussion in the parliamentary committee. A summary of the changes will be added." }
     ]
   },
@@ -687,7 +689,7 @@ window.AMENDMENTS = [
     act: "Employee Provident Fund Act, 2019", ids: ["epf"], stage: "bill",
     summary: "Part of the Application Level employment Acts (s.3, 12–15).",
     events: [
-      { date: "", title: "Employees Provident Fund (Tenth Amendment) Bill, 2083", process: "bill", done: 2,
+      { date: "", title: "Employees Provident Fund (Tenth Amendment) Bill, 2083", process: "bill", done: 2, status: "Discussion in Committee",
         summary: "Under discussion in the parliamentary committee. A summary of the changes will be added." }
     ]
   },
@@ -695,7 +697,7 @@ window.AMENDMENTS = [
     act: "Citizens Investment Trust Act, 2047", ids: ["cit"], stage: "bill",
     summary: "Part of the Application Level employment Acts (s.15–19).",
     events: [
-      { date: "", title: "Citizen Investment Trust (Third Amendment) Bill, 2083", process: "bill", done: 2,
+      { date: "", title: "Citizen Investment Trust (Third Amendment) Bill, 2083", process: "bill", done: 2, status: "Discussion in Committee",
         summary: "Under discussion in the parliamentary committee. A summary of the changes will be added." }
     ]
   },

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <!-- Analytics: GoatCounter (govinda.goatcounter.com). Pages are recorded as cagovinda.pages.dev/<section> so they stay separate from the quiz. -->
 <script>window.goatcounter = { path: function () { return location.host + "/" + (location.hash.slice(1) || "home"); } };</script>
-<script data-goatcounter="https://govinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://govinda.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 /* Layout: sticky top bar → hash-routed views (home, cap-iii, cap-ii, beyond-ca, amendments, notices, about; old #banking links open beyond-ca); content in a 1120px column, cards in auto-fill grids. */
 :root{
@@ -294,6 +294,8 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* tracker extras */
 #amend-checked{font-size:14px;color:var(--ink)}
 .parl{margin-top:10px;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:9px 12px}
+.evst{margin:10px 0 0;font-size:14px}
+.evst b{color:var(--crimson)}
 .dl{margin-top:10px;font-size:13.5px;color:var(--ink)}
 .dl.soon-dl{color:var(--crimson);font-weight:600}
 .secs{margin:8px 0 0;font-size:13.5px;color:var(--ink);font-family:var(--f-mono)}
@@ -533,7 +535,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <section>
     <span class="eyebrow">Amendment tracker</span>
     <h2>Where every Act stands now</h2>
-    <p class="lead">The current amendment stage of the Acts covered on this site: ordinances waiting for Parliament, bills still being debated, and recent amendments now in force. Each card lists the sections changed, summarises what changes and shows how far the change has progressed. Study materials are updated once a change is final.</p>
+    <p class="lead">This tracker lists only the ordinances and bills that change the Acts covered on this site – ordinances waiting for Parliament, bills still being debated, and recent amendments now in force. Each card lists the sections changed, summarises what changes and shows how far the change has progressed. Study materials are updated once a change is final.</p>
     <p class="note" id="amend-checked"></p>
     <div class="parl" id="parl"></div>
     <div class="legend" id="amend-legend"></div>
@@ -843,7 +845,7 @@ function stepper(ev){
   return `<ol class="steps" aria-label="Progress: ${done} of ${steps.length} steps complete">${steps.map((s,i) => `<li class="${i < done ? "done" : i === done ? "now" : ""}">${s}</li>`).join("")}</ol>`;
 }
 function deadline(ev){
-  if(ev.process !== "ordinance" || (ev.done ?? 0) >= 3) return "";
+  if(!PARL.showDeadline || ev.process !== "ordinance" || (ev.done ?? 0) >= 3) return "";
   if(!PARL.sitting || (ev.issued && PARL.sitting < ev.issued)) return `<div class="dl">60-day deadline: starts when both Houses next meet.</div>`;
   const d = addDays(PARL.sitting, 60), left = Math.round((new Date(d+"T00:00:00") - new Date(todayISO()+"T00:00:00"))/864e5);
   return left >= 0 ? `<div class="dl ${left <= 15 ? "soon-dl" : ""}">Must be approved by both Houses by <b>${fmt(d)}</b> – ${left} day${left===1?"":"s"} left.</div>`
@@ -853,7 +855,8 @@ function eventHtml(ev){
   const chg = (ev.changes || []).length ? `<ul class="chg">${ev.changes.map(c => `<li>${c}</li>`).join("")}</ul>` : "";
   const src = (ev.sources || []).length ? `<div class="src"><b>Sources:</b>${ev.sources.map(s => `<a href="${s.link}" target="_blank" rel="noopener">${s.label}</a>`).join("")}</div>` : "";
   const secs = ev.sections ? `<p class="secs"><b>Sections:</b> ${ev.sections}</p>` : "";
-  return `<div class="ev-t">${ev.title}</div>${ev.date ? `<div class="ev-d">${ev.process === "ordinance" ? "Issued " : ""}${ev.dateText || fmt(ev.date)}</div>` : ""}${stepper(ev)}${deadline(ev)}${ev.summary ? `<p class="sum">${ev.summary}</p>` : ""}${secs}${chg}${src}`;
+  const st = ev.status ? `<p class="evst"><b>Status:</b> ${ev.status}</p>` : "";
+  return `<div class="ev-t">${ev.title}</div>${ev.date ? `<div class="ev-d">${ev.process === "ordinance" ? "Issued " : ""}${ev.dateText || fmt(ev.date)}</div>` : ""}${stepper(ev)}${st}${deadline(ev)}${ev.summary ? `<p class="sum">${ev.summary}</p>` : ""}${secs}${chg}${src}`;
 }
 const amendTracks = a => { const ids = a.ids || []; const out = new Set();
   SYL.filter(x => ids.includes(x.id)).forEach(x => Object.keys(COURSE).forEach(k => { if(x[k]) out.add(COURSE[k]); })); return [...out]; };
@@ -871,6 +874,7 @@ function amendCard(a){
   const list = (window.AMENDMENTS || []).filter(a => a && a.act && a.events && a.events.length)
     .sort((x,y) => ORDER.indexOf(x.stage) - ORDER.indexOf(y.stage) || latest(y).localeCompare(latest(x)));
   if(window.AMENDMENTS_CHECKED) $("#amend-checked").innerHTML = `<b>Status as on ${new Date(window.AMENDMENTS_CHECKED+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</b> – to be revised as later updates come in. Ordinances and bills are listed first.`;
+  $("#parl").hidden = !PARL.showDeadline;
   $("#parl").innerHTML = `<b>Parliament:</b> ${PARL.sitting ? `both Houses met on ${fmt(PARL.sitting)}. Ordinances issued before then must be approved by ${fmt(addDays(PARL.sitting, 60))}.` : (PARL.note || "Both Houses have not met since these ordinances were issued.")}`;
   $("#amend-legend").innerHTML = ORDER.filter(s => list.some(a => a.stage === s)).map(stageChip).join("");
   const moving = list.filter(a => a.stage === "bill" || a.stage === "ord").length;
