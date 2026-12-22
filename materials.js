@@ -15,6 +15,9 @@
    - Dates are written "YYYY-MM-DD".
    - Keep the commas and quotes exactly as in the examples.
    - null means "Coming soon".
+   - lawUpTo (optional, on a PDF): use it when a new PDF leaves out a later
+     amendment, e.g. lawUpTo: "2025-07-30". The site then says that the change
+     is not included. Remove it when the PDF is updated.
    - video: { link: "<YouTube link>", date: "<upload date>" } – the thumbnail
      appears automatically and "Latest videos" on the home page updates.
    - bareNp: { link: "<Law Commission page>" }  – or several links:
@@ -433,19 +436,18 @@ window.BANK_ACTS = [
   {
     name:    "Public Private Partnership and Investment Act, 2075",
     area:    "Advisory from June 2028",
-    soon:    true,
     video:   null,
-    bareNp:  { link: "https://lawcommission.gov.np/content/12168/12168-public-private-partnership-and/" },
-    bareEn:  null,
+    bareNp:  { link: "https://lawcommission.gov.np/content/12168/12168-public-private-/" },
+    // lawUpTo: the text ends with the amending Act of 2082.04.14 (30 July 2025); the ordinance of 8 Dec 2026 is not in it
+    bareEn:  { file: "files/banking/english/Public_Private_Partnership_and_Investment_Act_2075_English.pdf", version: "v1.0", date: "2026-12-22", lawUpTo: "2025-07-30" },
     summary: null
   },
   {
     name:    "Secured Transactions Act, 2063",
     area:    "Advisory from June 2028",
-    soon:    true,
     video:   null,
-    bareNp:  null,
-    bareEn:  null,
+    bareNp:  { link: "https://lawcommission.gov.np/content/12227/12227-secured-transaction-act-2063/" },
+    bareEn:  { file: "files/banking/english/Secured_Transactions_Act_2063_English.pdf", version: "v1.0", date: "2026-12-22" },
     summary: null
   },
   {
@@ -471,6 +473,9 @@ window.BANK_ACTS = [
 // ----------------------- Notices and corrections ---------------------------
 // Newest first. Home page shows the latest 2; the Notices tab shows all.
 window.NOTICES = [
+  { date: "2026-12-22", title: "New: English translations of the PPP and Investment Act, 2075 and Secured Transactions Act, 2063",
+    text: "Unofficial English translations (PDF) of both Acts are now available, with links to the official Nepali text. Videos and summaries are coming soon. Both Acts are part of the Advisory Level syllabus from June 2028. The PPP translation does not include the ordinance of 8 December 2026.",
+    link: "#beyond-ca", linkText: "Open Nepal Laws – Beyond CA" },
   { date: "2026-12-19", title: "New: Electronic Transactions Act, 2063 – video and summary",
     text: "The video lecture and the summary slides (PDF) on the Electronic Transactions Act, 2063 are now available. The Act is part of the Advisory Level syllabus from June 2028.",
     link: "#beyond-ca", linkText: "Open Nepal Laws – Beyond CA" },
@@ -489,7 +494,7 @@ window.NOTICES = [
   { date: "2026-11-22", title: "New: CAP II / Application Level Last Minute Revision",
     text: "All 12 Acts of Applied Law in one video, with the summary deck and a compilation of detailed suggested answers. Also added: Act-wise suggested answers compilations for CAP II, the Cooperatives Act summary for CAP III and English translations of 4 banking Acts.",
     link: "#cap-ii", linkText: "Open CAP II" },
-  { date: "2026-11-16", title: "📌 Correction: NCA Act – Disciplinary Committee (Rule 67)",
+  { date: "2026-11-16", title: "Correction: NCA Act – Disciplinary Committee (Rule 67)",
     text: "A member's term is one year, and the member MAY be nominated again after the term ends. The notes and slides on the website have been updated: Last Minute Revision summary deck and compilation, and the NCA Act compilation (now v1.1). Thanks to Binayak Regmi for pointing this out 🙏",
     link: "#cap-iii", linkText: "Open CAP III" }
 ];
@@ -517,6 +522,7 @@ window.PLAYLISTS = {
 //     status:   status exactly as in the tracker Excel (e.g. "Discussion in Committee")
 //     sections: sections added / changed (from the tracker)
 //     dateText (optional) replaces the formatted date, e.g. "July 2026".
+//     repeal   (optional) true when a bill would repeal the whole Act; asOf (optional) date the status was checked, if later than AMENDMENTS_CHECKED.
 //
 // 60-DAY RULE: an ordinance lapses unless both Houses approve it within 60 days of the first
 // meeting of both Houses after it was issued (Article 114 of the Constitution). When the Houses
@@ -674,6 +680,23 @@ window.AMENDMENTS = [
         ],
         sources: [
           { label: "ShareSansar – committee report", link: "https://www.sharesansar.com/newsdetail/nepal-rastra-bank-act-amendment-bill-report-passed-unanimously-by-finance-committee-2026-09-16" }
+        ] }
+    ]
+  },
+  {
+    act: "Financial Intermediary Societies Act, 2055", ids: ["fis"], stage: "bill",
+    summary: "A bill in Parliament would repeal this Act completely. It stays in force until the bill becomes law. The Act is in the current CAP III syllabus but not in the Advisory syllabus.",
+    events: [
+      { date: "", title: "Bill to Amend and Repeal Some Nepal Laws relating to Finance, 2083", process: "bill", done: 4,
+        repeal: true, status: "Committee report passed", asOf: "2026-12-22",
+        summary: "The Finance Committee of the House of Representatives passed its report on 22 December 2026. The bill still needs votes in both Houses and the President's certification.",
+        changes: [
+          "The whole Act would be repealed, not amended",
+          "Reason given: micro-credit is now covered by BAFIA, the Nepal Rastra Bank Act and the Cooperatives Act"
+        ],
+        sources: [
+          { label: "Samaya Post – committee report passed", link: "https://www.samayapost.com/12/486818.html" },
+          { label: "Onlinekhabar – reasons for repeal", link: "https://www.onlinekhabar.com/2026/07/1973170/what-are-the-dozen-or-so-acts-that-the-finance-ministry-is-going-to-amend-and-repeal" }
         ] }
     ]
   },

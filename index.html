@@ -16,28 +16,29 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Section-wise coverage of Nepalese Acts for CA students – CAP III / CA Membership and CAP II / Application Level decks, compilations and quizzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <!-- Analytics: GoatCounter (govinda.goatcounter.com). Pages are recorded as cagovinda.pages.dev/<section> so they stay separate from the quiz. -->
-<script>window.goatcounter = { path: function () { return location.host + "/" + (location.hash.slice(1) || "home"); } };</script>
+<script>window.goatcounter = { path: function () { return location.host + "/" + (location.hash.slice(1).split("/")[0] || "home"); } };</script>
 <script data-goatcounter="https://govinda.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 /* Layout: sticky top bar → hash-routed views (home, cap-iii, cap-ii, beyond-ca, amendments, notices, about; old #banking links open beyond-ca); content in a 1120px column, cards in auto-fill grids. */
 :root{
   --bg:#F6F7FA; --surface:#FFFFFF; --ink:#18213A; --muted:#5B6478; --line:#DDE2EB;
-  --navy:#14213D; --crimson:#B3122E; --crimson-soft:#F8E3E7; --gold:#B8862B; --ok:#2E7D4F;
+  --navy:#14213D; --crimson:#B3122E; --crimson-soft:#F8E3E7; --gold:#B8862B; --gold-ink:#83590F; --red-bg:#B3122E; --edge:#14213D; --ok:#2E7D4F;
   --chip:#EEF1F6; --hero-ink:#FFFFFF;
   --f-display:"Spectral", Georgia, "Times New Roman", serif;
   --f-body:"Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --f-mono:var(--f-body);  /* dates, versions, section lists: same family, equal-width digits */
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E1424; --surface:#161E33; --ink:#E7EAF2; --muted:#A3ACC0; --line:#2A3550;
-  --navy:#0A1022; --crimson:#E2475F; --crimson-soft:#3A1820; --gold:#D9A94A; --ok:#5FBF86; --chip:#212B45; --hero-ink:#FFFFFF; color-scheme:dark}}
+  --navy:#0A1022; --crimson:#F0687D; --crimson-soft:#3A1820; --gold:#D9A94A; --gold-ink:#D9A94A; --red-bg:#C8324B; --edge:#5A6A94; --ok:#5FBF86; --chip:#212B45; --hero-ink:#FFFFFF; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1424; --surface:#161E33; --ink:#E7EAF2; --muted:#A3ACC0; --line:#2A3550;
-  --navy:#0A1022; --crimson:#E2475F; --crimson-soft:#3A1820; --gold:#D9A94A; --ok:#5FBF86; --chip:#212B45; --hero-ink:#FFFFFF; color-scheme:dark}
+  --navy:#0A1022; --crimson:#F0687D; --crimson-soft:#3A1820; --gold:#D9A94A; --gold-ink:#D9A94A; --red-bg:#C8324B; --edge:#5A6A94; --ok:#5FBF86; --chip:#212B45; --hero-ink:#FFFFFF; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.meta,.mt,.yr,time,.ev-d,.tl,.facts dd{font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
@@ -45,22 +46,36 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
 .brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.35)}
-.brand b{font-family:var(--f-display);font-size:20px;font-weight:700;letter-spacing:.2px}
-.brand small{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#C7CEDD}
+.brand b{display:block;font-family:var(--f-display);font-size:20px;line-height:1.2;font-weight:700}
+.brand small{display:block;font-size:12.5px;line-height:1.3;color:#C7CEDD}
 nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav a{color:#DCE2EE;text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:6px}
-nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff;outline:none}
-nav a[aria-current="page"]{background:#fff;color:var(--navy)}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+nav a:focus-visible,.srch:focus-visible,.brand:focus-visible,.track:focus-visible,.skip:focus-visible{outline:3px solid #D9A94A;outline-offset:2px}
+nav a:focus-visible{outline-offset:-3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:#fff;color:#14213D;padding:10px 16px;border-radius:8px;font-weight:600}.skip:focus{top:8px}
+html{scroll-padding-top:88px}
+nav a[aria-current="page"],nav a[aria-current="page"]:hover{background:#fff;color:var(--navy)}
+.srch{order:1;display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:7px 13px;border:1px solid rgba(255,255,255,.45);border-radius:6px}
+.srch:hover,.srch:focus-visible{background:rgba(255,255,255,.14)}
+.srch[aria-current="page"]{background:#fff;color:#14213D}
+@media(max-width:1140px){.srch{order:0;margin-left:auto}header.top nav{order:1}}
+.allq{display:flex;gap:10px;margin-top:20px}#home-search{margin:20px 0 40px}.allq .search{font-size:16px;padding:12px 14px}
+.hitl{display:grid;gap:12px}.hit{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hit h3{font-size:18.5px;margin:0}.hit h3 a{text-decoration:none}.hit h3 a:hover{text-decoration:underline}.hit .np{color:var(--muted);font-size:14.5px}
+.hit p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}.hit .lk{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.hit .lk a{color:var(--crimson);font-weight:600;text-decoration:none}.hit .lk a:hover{text-decoration:underline}
+.hitg{font-size:22px;margin:26px 0 12px}.try{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 :root[data-theme="dark"] nav a[aria-current="page"]{color:#0A1022}
 .draft{background:var(--crimson-soft);color:var(--ink);font-size:13px}
 .draft .wrap{padding-block:7px}
-main{padding-block:28px 56px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;color:var(--ink)}
+main{padding-block:28px 56px;outline:none}
+h1,h2,h3{font-family:var(--f-display);line-height:1.25;text-wrap:balance;margin:0;color:var(--ink)}
 h2{font-size:clamp(24px,3.2vw,32px);font-weight:700}
 h3{font-size:19px;font-weight:600}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--crimson)}
+.eyebrow{display:block;font-size:14px;font-weight:600;line-height:1.4;color:var(--crimson);margin-bottom:4px}
 .lead{color:var(--muted);max-width:64ch;margin:8px 0 0}
-section+section{margin-top:44px}
+section+section{margin-top:48px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 
 /* hero */
@@ -68,14 +83,12 @@ section+section{margin-top:44px}
 .hero-text{padding:36px 36px 32px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .hero h1{color:#fff;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700}
 .hero p{color:#CED5E3;margin:0;max-width:56ch}
-.hero .tags{display:flex;gap:8px;flex-wrap:wrap}
-.hero .tags span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#E6EAF2}
 .hero-photo{position:relative;min-height:280px;background:#1D2C4F}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(20,33,61,0) 35%)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--f-body)}
-.btn.red{background:var(--crimson);color:#fff}
+.btn.red{background:var(--red-bg);color:#fff}
 .btn.ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
 .btn.line{border-color:var(--line);color:var(--ink);background:var(--surface)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -88,15 +101,15 @@ section+section{margin-top:44px}
 .track .k{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .track p{margin:0;color:var(--muted);font-size:14.5px}
 .track .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--crimson)}
-.soon{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.soon{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 
 /* feature (exam corner) */
 .feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .mat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.mat .type{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.mat .type{font-size:13px;font-weight:600;color:var(--gold-ink)}
 .mat p{margin:0;font-size:14.5px;color:var(--muted)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.meta span{background:var(--chip);padding:2px 8px;border-radius:5px}
+.meta{display:flex;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta span+span::before{content:"·";margin:0 6px}
 .mat .btn{align-self:flex-start;margin-top:6px}
 .mat .btn.dl{background:var(--navy);color:#fff}
 :root[data-theme="dark"] .mat .btn.dl{background:#2B3B63}
@@ -114,10 +127,10 @@ section+section{margin-top:44px}
 .act{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center}
 .act .nm{font-weight:600;font-size:16px}
 .act .sub{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
-.act .cat{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--chip)}
+.act .cat{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--chip)}
 .act .links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .pill{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:6px 11px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface);min-width:118px}
-.pill small{font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.pill small{font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--muted)}
 .pill.on{border-color:var(--navy)}
 .pill.on:hover{background:var(--chip)}
 .pill.off{color:var(--muted);border-style:dashed;cursor:default}
@@ -126,8 +139,8 @@ section+section{margin-top:44px}
 .empty{padding:18px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:10px}
 
 /* playlist band */
-.band{background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:12px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 20px}
-.band .yt{width:52px;height:52px;border-radius:12px;background:var(--crimson);display:grid;place-items:center}
+.band{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 20px}
+.band .yt{width:52px;height:52px;border-radius:12px;background:var(--red-bg);display:grid;place-items:center}
 .band .yt svg{width:26px;height:26px;fill:#fff}
 .band p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
 
@@ -152,10 +165,10 @@ footer a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .uploads{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .urow{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 16px}
 .urow+.urow{border-top:1px solid var(--line)}
-.urow .type{font-size:11.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.urow .type{font-size:13px;font-weight:600;color:var(--gold-ink)}
 .urow .t{font-weight:600;font-size:15px;margin-top:1px}
 .urow .d{font-size:13px;color:var(--muted);margin-top:2px}
-.urow .meta{margin-top:5px}
+.urow .meta{margin-top:4px}
 .urow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .urow .btn{padding:7px 12px;font-size:13.5px}
 .urow .btn.dl{background:var(--navy);color:#fff}
@@ -178,7 +191,7 @@ footer a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .thumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;background:linear-gradient(135deg,var(--navy),#2A3E6E)}
 .thumb .ph b{font-family:var(--f-display);font-size:19px;line-height:1.2;max-width:85%}
 .thumb .ph small{font-size:12px;color:#C7CEDD;margin-top:4px}
-.thumb .play{z-index:2;position:absolute;right:12px;top:12px;width:46px;height:32px;border-radius:9px;background:var(--crimson);display:grid;place-items:center}
+.thumb .play{z-index:2;position:absolute;right:12px;top:12px;width:46px;height:32px;border-radius:8px;background:var(--red-bg);display:grid;place-items:center}
 .thumb .play svg{width:16px;height:16px;fill:#fff}
 .thumb.none .play{background:rgba(255,255,255,.18)}
 .thumb:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
@@ -188,8 +201,8 @@ footer a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mrow .l{min-width:0}
 .mrow .l b{display:block;font-size:14px;font-weight:600}
 .mrow .l small{font-size:12px;color:var(--muted)}
-.mrow .mt{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
-.mbtn{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:7px;text-decoration:none;white-space:nowrap;border:1px solid var(--navy);color:var(--ink);background:var(--surface)}
+.mrow .mt{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.mbtn{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:7px;text-decoration:none;white-space:nowrap;border:1px solid var(--edge);color:var(--ink);background:var(--surface)}
 .mbtn:hover{background:var(--chip)}
 .mbtn.off{border:1px dashed var(--line);color:var(--muted);cursor:default;background:none}
 .mbtn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
@@ -199,19 +212,31 @@ footer a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vid .thumb{border-radius:10px}
 .vid span{font-weight:600;font-size:14.5px}
 .vid small{color:var(--muted);font-size:12.5px}
-.tagarea{align-self:flex-start;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);margin-bottom:-4px}
+.tagarea{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);margin-bottom:-4px}
 .covers{margin:-4px 0 0;font-size:13px;color:var(--muted)}
 .also{display:block;font-size:13px;font-weight:600;color:var(--crimson);text-decoration:none;margin-top:-2px}
 .also:hover{text-decoration:underline}
+.tri{width:11px;height:11px;fill:currentColor;margin-right:6px;vertical-align:-.5px}
 .soonpage{text-align:center;padding-block:70px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .soonpage h2{font-size:clamp(34px,6vw,56px)}
+.since{margin:0;font-size:13px;line-height:1.5;background:#FBF0DC;color:#5E3F08;border-radius:8px;padding:9px 11px}
+.mat p.since{font-size:13px;color:#5E3F08}
+.since a{color:inherit;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .since{background:#3A2C10;color:#F0D49A}}
+:root[data-theme="dark"] .since{background:#3A2C10;color:#F0D49A}
+.pg{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.7}
+.pg a{color:var(--crimson);font-weight:600;text-decoration:none}
+.pg a:hover,.acard h3 a:hover,.trrow b a:hover,.mx th a:hover{text-decoration:underline}
+.acard h3 a,.trrow b a,.mx th a{text-decoration:none}
+.pg a:focus-visible,.acard h3 a:focus-visible,.trrow b a:focus-visible,.mx th a:focus-visible,.since a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.amend{scroll-margin-top:120px}
 .placeholder{border:1px dashed var(--line);background:transparent;align-self:start}
 /* notices */
 .notices{display:grid;gap:10px}
-.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--crimson);border-radius:10px;padding:14px 16px;min-width:0}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .notice .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .notice time{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.notice .new{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--crimson);color:#fff}
+.notice .new{font-size:13px;font-weight:600;color:var(--crimson)}
 .notice h3{font-size:17px;margin-top:4px}
 .notice p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
 .notice a{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--crimson);text-decoration:none}
@@ -222,7 +247,6 @@ footer a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 a.band{text-decoration:none;color:var(--ink)}
 a.band:hover{border-color:var(--crimson)}
 a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.amend-band{border-left:4px solid var(--gold)}
 .amend-band .amend-ic{background:var(--navy)}
 :root[data-theme="dark"] .amend-band .amend-ic{background:#2B3B63}
 .amend-band h3{margin-top:2px}
@@ -243,7 +267,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .amend .hd{display:flex;justify-content:space-between;gap:10px 16px;align-items:flex-start;flex-wrap:wrap}
 .amend h3{font-size:19px}
 .amend .trk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.amend .trk span{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.amend .trk span{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .amend .ev-t{margin:14px 0 2px;font-weight:600;font-size:15px}
 .amend .ev-d{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .amend .sum{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:80ch}
@@ -293,10 +317,10 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .appl i{font-style:normal;font-weight:600;color:var(--ink)}
 /* tracker extras */
 #amend-checked{font-size:14px;color:var(--ink)}
-.parl{margin-top:10px;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:9px 12px}
+.parl{margin-top:10px;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .evst{margin:10px 0 0;font-size:14px}
 .evst b{color:var(--crimson)}
-.dl{margin-top:10px;font-size:13.5px;color:var(--ink)}
+.dl:not(.btn){margin-top:10px;font-size:13.5px;color:var(--ink)}
 .dl.soon-dl{color:var(--crimson);font-weight:600}
 .secs{margin:8px 0 0;font-size:13.5px;color:var(--ink);font-family:var(--f-mono)}
 .secs b{font-family:var(--f-body)}
@@ -313,7 +337,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tl th[scope="row"],.mx th[scope="row"]{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--surface);z-index:1;font-weight:600;color:var(--ink)}
 .mx th[scope="row"]{white-space:normal;min-width:200px;max-width:260px}
 .tl td{font-weight:600;min-width:86px}
-.tl td small,.tl th small{display:block;font-size:10.5px;font-weight:600;margin-top:2px}
+.tl td small,.tl th small{display:block;font-size:12px;font-weight:600;margin-top:2px}
 .tl td.old,.cell-key.old{background:#E4EAF6;color:#1F3B73}
 .tl td.both,.cell-key.both{background:#FBF0DC;color:#8A5E12}
 .tl td.new,.cell-key.new{background:#E3F2E9;color:#1E6B40}
@@ -324,12 +348,12 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tl .nx{outline:2px solid var(--crimson);outline-offset:-2px}
 .tl thead th.nx{color:var(--crimson)}
 .cell-key{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
-.optin{margin-top:12px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--crimson);border-radius:8px;padding:10px 14px}
+.optin{margin-top:12px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
 .papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .paper{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
 .paper:hover{border-color:var(--crimson)}
 .paper:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.paper .k{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);grid-row:1}
+.paper .k{font-family:var(--f-mono);font-size:12px;color:var(--muted);grid-row:1}
 .paper .k:nth-of-type(1){grid-column:1}.paper .k:nth-of-type(2){grid-column:3}
 .paper b{font-family:var(--f-display);font-size:17px;grid-row:2}
 .paper b:nth-of-type(1){grid-column:1}.paper b:nth-of-type(2){grid-column:3}
@@ -339,7 +363,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mx td.y{color:var(--ok);font-weight:700}
 .mx td.n{color:var(--muted);text-align:center}
 .mx td small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
-.bdg{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;vertical-align:1px}
+.bdg{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;vertical-align:1px}
 .bdg.new{background:#E3F2E9;color:#1E6B40}.bdg.drop{background:var(--crimson-soft);color:var(--crimson)}
 /* English translations list */
 .trlist{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -350,7 +374,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .trrow .np{font-size:14px;color:var(--muted)}
 .trrow .yr{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .trrow .trk{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
-.trrow .trk span{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.trrow .trk span{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .trrow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .trrow .btn{padding:7px 12px;font-size:13.5px}
 .trrow .btn.dl{background:var(--navy);color:#fff}
@@ -360,7 +384,10 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   header.top .wrap{gap:8px}
   nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
   nav::-webkit-scrollbar{display:none}
-  nav a{white-space:nowrap;flex:none}
+  nav a{white-space:nowrap;flex:none;padding-block:9px}
+  html{scroll-padding-top:128px}
+  .filters button,.mbtn,.trrow .btn,.urow .btn{min-height:40px;display:inline-flex;align-items:center}
+  .band .btn{justify-content:center}
   .amend{padding:16px}
   .hero{grid-template-columns:1fr}
   .hero-photo{min-height:220px;order:-1}
@@ -384,9 +411,11 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.track,.pill,.btn{transition:border-color .15s,background .15s}}
 </style>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home"><img src="assets/govinda.jpg" alt="CA Govinda Tamang"><span><b>CA Govinda Tamang</b><small>Nepal Laws Explained</small></span></a>
+    <a class="srch" href="#search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</a>
     <nav aria-label="Main">
       <a href="#home">Home</a>
       <a href="#cap-iii" title="CAP III / CA Membership">CAP III</a>
@@ -399,9 +428,8 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     </nav>
   </div>
 </header>
-<div class="draft" id="draftbar"><div class="wrap">Draft preview. Downloads, YouTube thumbnails and analytics switch on when this is hosted on Cloudflare Pages.</div></div>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 
 <!-- HOME -->
 <div data-view="home">
@@ -410,17 +438,18 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <span class="eyebrow" style="color:#F2A7B4">Chartered Accountant · ICAN &amp; ICAI</span>
       <h1>Nepal Laws Explained</h1>
       <p>Complete section-wise coverage of Nepal's Acts for CA students, bankers, auditors and compliance professionals. Watch the video, read the Act, revise from the summaries and question compilations.</p>
-      <div class="tags"><span>Banking</span><span>Corporate</span><span>Finance</span><span>Tax</span><span>Compliance</span></div>
       <div class="btns">
         <a class="btn red" href="https://www.youtube.com/@CAGovinda?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="site-yt-subscribe-hero"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z"/></svg>Subscribe on YouTube</a>
-        <button class="btn ghost" type="button" id="go-tracks">Choose your course ↓</button>
+        <button class="btn ghost" type="button" id="go-tracks">Choose your course</button>
       </div>
     </div>
     <div class="hero-photo"><img src="assets/govinda.jpg" alt=""></div>
   </section>
 
+  <div class="allq" role="search" id="home-search"><input class="search" id="q-home" type="search" placeholder="Search any Act, short name or topic" aria-label="Search the whole site"><button class="btn red" type="button" id="home-go">Search</button></div>
+
   <section id="tracks-sec">
-    <div class="sec-head"><div><span class="eyebrow">Choose your track</span><h2>Study by exam level</h2></div></div>
+    <div class="sec-head"><div><h2>Study by exam level</h2></div></div>
     <div class="tracks">
       <a class="track" href="#cap-iii"><span class="k">ICAN · Paper 4 · Corporate Laws</span><h3>CAP III / CA Membership</h3><p>Act-wise materials and an exam corner with master revision and penalties decks. Switch to the Advisory Level view for June 2028.</p><span class="go">Open section →</span></a>
       <a class="track" href="#cap-ii"><span class="k">ICAN · Paper 3 · Applied Law</span><h3>CAP II / Application Level</h3><p>Act-wise materials and an exam corner with the Last Minute Revision and the MCQ practice quiz – for the Application Level and the old CAP II syllabus.</p><span class="go">Open section →</span></a>
@@ -429,7 +458,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </section>
 
   <section id="notices-sec" hidden>
-    <div class="sec-head"><div><span class="eyebrow">Notice board</span><h2>Latest notices</h2></div><a class="btn line" href="#notices" id="all-notices">All notices</a></div>
+    <div class="sec-head"><div><h2>Latest notices</h2></div><a class="btn line" href="#notices" id="all-notices">All notices</a></div>
     <div class="notices" id="notices"></div>
   </section>
 
@@ -442,12 +471,12 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </section>
 
   <section>
-    <div class="sec-head"><div><span class="eyebrow">Watch on YouTube</span><h2>Latest videos</h2></div><a class="btn line" href="https://www.youtube.com/@CAGovinda/videos" target="_blank" rel="noopener" data-goatcounter-click="site-yt-all-videos">All videos</a></div>
+    <div class="sec-head"><div><h2>Latest videos</h2></div><a class="btn line" href="https://www.youtube.com/@CAGovinda/videos" target="_blank" rel="noopener" data-goatcounter-click="site-yt-all-videos">All videos</a></div>
     <div class="vids" id="latest-vids"></div>
   </section>
 
   <section>
-    <div class="sec-head"><div><span class="eyebrow">Updated automatically</span><h2>Latest uploads</h2></div></div>
+    <div class="sec-head"><div><h2>Latest uploads</h2></div></div>
     <div class="uploads" id="latest-files"></div>
   </section>
 
@@ -458,9 +487,9 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <section>
     <span class="eyebrow">CAP III / CA Membership</span>
     <h2 id="h-c3">Corporate Laws</h2>
-    <p class="lead">Acts are arranged by exam weightage – the most frequently examined first. Each Act has its video, the official Nepali text, an English translation, a summary and a compilation of ICAN suggested answers, RTPs and PEPTs. Every file shows its version and upload date.</p>
+    <p class="lead">Acts are arranged by exam weightage – the most frequently examined first. Each Act has its video, the official Nepali text, an English translation, a summary and a compilation of ICAN suggested answers, RTPs and PEPTs. The videos and summaries cover each Act completely, so bankers, auditors and other professionals can use them too. Every file shows its version and upload date.</p>
     <div class="band" style="margin-top:18px">
-      <div class="yt"><svg viewBox="0 0 24 24"><path d="M9.8 15V9l5.8 3-5.8 3Z"/></svg></div>
+      <div class="yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
       <div><h3>CAP III / CA Membership playlist</h3><p>All videos for this level in one playlist.</p></div>
       <a class="btn red" href="#" id="pl-cap3" target="_blank" rel="noopener" data-goatcounter-click="site-yt-playlist-cap3">Watch on YouTube</a>
     </div>
@@ -491,7 +520,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <h2 id="h-c2">Applied Law</h2>
     <p class="lead">Syllabus-aligned material for ICAN Paper 3, arranged in the order of the seven syllabus areas with their exam weighting, plus an MCQ quiz to test yourself.</p>
     <div class="band" style="margin-top:18px">
-      <div class="yt"><svg viewBox="0 0 24 24"><path d="M9.8 15V9l5.8 3-5.8 3Z"/></svg></div>
+      <div class="yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
       <div><h3>CAP II / Application Level playlist</h3><p>All videos for this level in one playlist.</p></div>
       <a class="btn red" href="#" id="pl-cap2" target="_blank" rel="noopener" data-goatcounter-click="site-yt-playlist-cap2">Watch on YouTube</a>
     </div>
@@ -506,7 +535,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     </div>
     <div class="panel" data-panel="c2-acts">
       <div class="tools">
-        <input class="search" id="q-c2" type="search" placeholder="Search an Act" aria-label="Search CAP II Acts">
+        <input class="search" id="q-c2" type="search" placeholder="Search an Act, e.g. BAFIA, Labour, कम्पनी" aria-label="Search CAP II Acts">
         <div class="filters" id="f-c2" role="group" aria-label="Filter by area"></div>
       </div>
       <div class="grid-acts" id="list-c2"></div>
@@ -518,12 +547,12 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <!-- NEPAL LAWS – BEYOND CA COURSE (was "Banking Exams"; data still lives in window.BANK_ACTS) -->
 <div data-view="beyond-ca" hidden>
   <section>
-    <span class="eyebrow">Nepal Laws – Beyond CA course</span>
+    
     <h2>Nepal Laws – Beyond CA course</h2>
     <p class="lead">Act-wise materials on Nepal's laws outside the current CA syllabus – for banking and financial-sector exams, bankers, compliance officers and anyone who works with Nepali law. Each Act has its video, the official Nepali text, an English translation and a summary. Every file shows its version and upload date.</p>
     <p class="note">Four of these Acts – Electronic Transactions, Payment and Settlement, Public Private Partnership and Investment, and Secured Transactions – join the CA syllabus at the <a href="#syllabus">Advisory Level from June 2028</a>. Banking laws such as the NRB Act, BAFIA, the Money Laundering Prevention Act and the Banking Offence and Punishment Act are under <a href="#cap-iii">CAP III</a>.</p>
     <div class="tools" style="margin-top:18px">
-      <input class="search" id="q-bk" type="search" placeholder="Search an Act, e.g. NRB, Payment" aria-label="Search Beyond CA Acts">
+      <input class="search" id="q-bk" type="search" placeholder="Search an Act, e.g. ETA, Payment, RTI" aria-label="Search Beyond CA Acts">
       <div class="filters" id="f-bk" role="group" aria-label="Filter by area"></div>
     </div>
     <div class="grid-acts" id="list-bk"></div>
@@ -557,7 +586,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <p class="lead">ICAN is moving to a new three-level syllabus: Foundation, Application and Advisory. Old and new exams run side by side for a few years. Below: which syllabus you are on, when each exam changes, and which Acts and sections each law paper covers.</p>
   </section>
   <section>
-    <div class="sec-head"><div><span class="eyebrow">Check yourself</span><h2>Which syllabus am I on?</h2></div></div>
+    <div class="sec-head"><div><h2>Which syllabus am I on?</h2></div></div>
     <div class="finder">
       <label>Your level <select id="fd-level"><option value="1">CAP II / Application</option><option value="2" selected>CAP III / Advisory</option><option value="0">CAP I / Foundation</option></select></label>
       <label>Date you registered for that level <input type="date" id="fd-date"></label>
@@ -565,13 +594,13 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     </div>
   </section>
   <section>
-    <div class="sec-head"><div><span class="eyebrow">Exam sessions</span><h2>When each exam changes</h2></div></div>
+    <div class="sec-head"><div><h2>When each exam changes</h2></div></div>
     <div class="legend" id="tl-legend"></div>
     <div class="tl-wrap"><table class="tl" id="tl"></table></div>
     <div class="optin" id="optin"></div>
   </section>
   <section>
-    <div class="sec-head"><div><span class="eyebrow">Law papers</span><h2>Old paper → new paper</h2></div></div>
+    <div class="sec-head"><div><h2>Old paper → new paper</h2></div></div>
     <div class="papers">
       <a class="paper" href="#cap-ii"><span class="k">CAP II · Paper 3</span><b>Corporate and Other Laws</b><span class="arr">→</span><span class="k">Application · Paper 3</span><b>Applied Law</b><small>First exam December 2026. Old paper's last exam December 2027.</small></a>
       <a class="paper" href="#cap-iii"><span class="k">CAP III · Paper 4</span><b>Corporate Laws</b><span class="arr">→</span><span class="k">Advisory · Paper 4</span><b>Advanced Law</b><small>First exam June 2028. Old paper's last exam June 2030.</small></a>
@@ -579,20 +608,20 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <p class="note">Application and Advisory split the same Acts by section: Application covers formation, governance and licensing; Advisory covers regulation, offences, mergers, liquidation and resolution, and expects the Application knowledge.</p>
   </section>
   <section>
-    <div class="sec-head"><div><span class="eyebrow">Applicability</span><h2>Acts and sections in each course</h2></div></div>
+    <div class="sec-head"><div><h2>Acts and sections in each course</h2></div></div>
     <div class="tools">
       <input class="search" id="q-mx" type="search" placeholder="Search an Act, e.g. Companies, Labour" aria-label="Search Acts in the applicability table">
       <div class="filters" id="f-mx" role="group" aria-label="Show only Acts in"></div>
     </div>
     <div class="mx-wrap"><table class="mx" id="mx"></table></div>
-    <p class="note">Sources: <a href="" id="modality-link" target="_blank" rel="noopener">ICAN – Modality of New CA Syllabus</a>; ICAN Tutor Guides for Advanced Law (Advisory) and Applied Law (Application); ICAN study materials for the old CAP II and CAP III law papers. Last checked <span id="mx-checked"></span>. Check ICAN notices before you decide on switching syllabus – the decision cannot be reversed.</p>
+    <p class="note">Sources: <a href="https://en.ican.org.np/_browsable/file/general/Modality_of_New_CA_Syllabus_V_2_-_Website.pdf" id="modality-link" target="_blank" rel="noopener">ICAN – Modality of New CA Syllabus</a>; ICAN Tutor Guides for Advanced Law (Advisory) and Applied Law (Application); ICAN study materials for the old CAP II and CAP III law papers. Last checked <span id="mx-checked">19 Dec 2026</span>. Check ICAN notices before you decide on switching syllabus – the decision cannot be reversed.</p>
   </section>
 </div>
 
 <!-- UNOFFICIAL ENGLISH TRANSLATIONS -->
 <div data-view="translations" hidden>
   <section>
-    <span class="eyebrow">Unofficial translations</span>
+    
     <h2>Unofficial English translations of Nepal Acts</h2>
     <p class="lead">English translations of the Nepal Acts covered on this site – Companies Act, BAFIA, NRB Act, Labour Act, Insurance Act and more – free to download. The official text is the Nepali version published by the Nepal Law Commission; each row links to it.</p>
     <div class="tools" style="margin-top:18px">
@@ -607,10 +636,20 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </section>
 </div>
 
+<!-- SEARCH -->
+<div data-view="search" hidden>
+  <section>
+    <h1 style="font-size:34px;margin:0 0 6px">Search the whole site</h1>
+    <p class="lead" style="margin:0">Acts, exam material, amendments and notices, in English or Nepali. Short names such as BAFIA or AML work too.</p>
+    <div class="allq" role="search"><input class="search" id="q-all" type="search" placeholder="e.g. BAFIA, कम्पनी, cheque, penalties" aria-label="Search the whole site"></div>
+    <div id="hits" aria-live="polite"></div>
+  </section>
+</div>
+
 <!-- NOTICES -->
 <div data-view="notices" hidden>
   <section>
-    <span class="eyebrow">Notice board</span>
+    
     <h2>Notices and corrections</h2>
     <p class="lead">New uploads, corrections to notes and slides, and site updates, newest first.</p>
     <div class="notices" id="notices-all" style="margin-top:18px"></div>
@@ -622,7 +661,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <section class="about">
     <img src="assets/govinda.jpg" alt="CA Govinda Tamang">
     <div class="card">
-      <span class="eyebrow">About</span>
+      
       <h2>CA Govinda Tamang</h2>
       <p class="lead">Chartered Accountant: qualified with ICAI in November 2018, and passed ICAN's CA Membership Examination in September 2024. I work as an internal auditor in an export-oriented manufacturing company and have over seven years of post-qualification experience in internal audit.</p>
       <h3 style="margin-top:20px">Why I started this</h3>
@@ -653,6 +692,7 @@ a.band:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 <script src="materials.js"></script>
 <script src="syllabus.js"></script>
+<script src="acts-data.js"></script>
 <script>
 const CAP3_ACTS = window.CAP3_ACTS || [], CAP3_EXAM = window.CAP3_EXAM || [], CAP2_ACTS = window.CAP2_ACTS || [], CAP2_EXAM = window.CAP2_EXAM || [], PLAYLISTS = window.PLAYLISTS || {};
 if(!window.CAP3_ACTS) console.warn("materials.js did not load – keep it in the same folder as index.html");
@@ -664,11 +704,12 @@ const BANK_ACTS = (window.BANK_ACTS || []).map(b => { if(!b.from) return b;
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LIVE = !/claude/.test(location.hostname);
-if (LIVE) document.getElementById('draftbar').hidden = true;
+if (!LIVE) document.querySelector('main').insertAdjacentHTML('beforebegin','<div class="draft"><div class="wrap">Preview copy – downloads are switched off here.</div></div>');
 const toast = m => { const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(toast.k); toast.k=setTimeout(()=>t.hidden=true,2600); };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const fmt = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "";
+const fmt = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "";
 const ytId = u => { if(!u) return null; const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null); };
+const TRI = '<svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
 const PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
 
 function thumb(a, tag, title){
@@ -691,14 +732,14 @@ function npRows(np, tag){
   return list.map((x,i) => `<div class="mrow"><div class="l"><b>${list.length > 1 ? (x.label || "Bare Act (Nepali)") : "Bare Act (Nepali)"}</b><small>Official – ${/mof\.gov/.test(x.link) ? "Ministry of Finance" : "Nepal Law Commission"}</small></div><a class="mbtn" href="${x.link}" target="_blank" rel="noopener" data-goatcounter-click="site-${tag}-${i}">Open</a></div>`).join("");
 }
 function actCard(a, lvl){
-  const s = slug(a.name);
-  const more = (a.more || []).filter(m=>ytId(m.link)).map(m => `<a class="also" href="https://www.youtube.com/watch?v=${ytId(m.link)}" target="_blank" rel="noopener" data-goatcounter-click="site-yt-${lvl}-${slug(m.label)}">▶ Also watch: ${m.label}${m.date ? " · " + fmt(m.date) : ""}</a>`).join("");
-  return `<article class="acard">${thumb(a,lvl)}<div class="abody"><span class="tagarea">${a.area}</span><h3>${a.name}</h3>${a.covers ? `<p class="covers">${a.covers}</p>` : ""}${a.appl ? `<p class="appl">${a.appl}</p>` : ""}${more}<div>
+  const s = slug(a.name), pages = sylOf(a).filter(pageOf);
+  const more = (a.more || []).filter(m=>ytId(m.link)).map(m => `<a class="also" href="https://www.youtube.com/watch?v=${ytId(m.link)}" target="_blank" rel="noopener" data-goatcounter-click="site-yt-${lvl}-${slug(m.label)}">${TRI}Also watch: ${m.label}${m.date ? " · " + fmt(m.date) : ""}</a>`).join("");
+  return `<article class="acard">${thumb(a,lvl)}<div class="abody"><span class="tagarea">${a.area}</span><h3>${pages.length === 1 ? `<a href="${pageOf(pages[0])}">${a.name}</a>` : a.name}</h3>${a.covers ? `<p class="covers">${a.covers}</p>` : ""}${a.appl ? `<p class="appl">${a.appl}</p>` : ""}${sinceNote(a)}${more}<div>
     ${npRows(a.bareNp, `np-${lvl}-${s}`)}
     ${row("Bare Act (English) (Unofficial Translation)","English translation of the Nepali text",a.bareEn,`en-${lvl}-${s}`)}
     ${row("Act Summary","Section-wise summary deck",a.summary,`sum-${lvl}-${s}`)}
     ${"comp" in a ? row("Suggested Answers / RTP / PEPT","Topic-wise compilation",a.comp,`comp-${lvl}-${s}`) : ""}
-  </div></div></article>`;
+  </div>${pages.length ? `<div class="pg">${pages.length === 1 ? `<a href="${pageOf(pages[0])}">Open the full Act page →</a>` : `<b>Act pages:</b> ${pages.map(x => `<a href="${pageOf(x)}">${x.name.replace(/ Act, \d{4}$/, "")}</a>`).join(" · ")}`}</div>` : ""}</div></article>`;
 }
 function examCard(m){
   if(m.placeholder) return `<div class="mat placeholder"><span class="type">${m.type}</span><h3>${m.title}</h3><p>${m.desc}</p></div>`;
@@ -716,6 +757,26 @@ function examCard(m){
 // syllabus applicability (syllabus.js)
 const SYL = (window.SYLLABUS || []).map(x => ({...x, re: new RegExp(x.match, "i")}));
 const sylOf = a => SYL.filter(x => x.matrix !== false && x.re.test(a.name + " " + (a.covers || "")));
+// search: every typed word must be found in the name, Nepali name or short names (syllabus.js "alias")
+const found = (text, q) => { const t = text.toLowerCase(); return q.split(/[\s,]+/).filter(Boolean).every(w => t.includes(w)); };
+const sylText = x => `${x.name} ${x.np || ""} ${x.alias || ""}`;
+const cardText = a => [a.name, a.covers || "", ...sylOf(a).map(sylText)].join(" ");
+const none = q => `No Act matches “${q.replace(/[&<>"]/g, "")}”. Try the short name or one word, like “BAFIA” or “bank”.`;
+// Act pages (built by build.js)
+const pageOf = x => x.page ? `acts/${x.page}` : "";
+// law changed after this card's videos and PDFs were made (dates compared with the amendment tracker)
+const lawChange = x => { const t = (window.AMENDMENTS || []).find(a => (a.ids || []).includes(x.id)); if(!t) return null;
+  const e = (t.events || []).find(e => e.date && (e.process === "ordinance" || e.process === "act")); return e ? {id:x.id, name:x.name, e} : null; };
+function sinceNote(a){
+  const items = [["video", a.video], ["translation", a.bareEn], ["summary", a.summary], ["compilation", a.comp]]
+    .flatMap(([k,v]) => [].concat(v || []).filter(f => f.date).map(f => ({k, date:f.lawUpTo || f.date, out: f.lawUpTo && f.lawUpTo < f.date})));
+  return sylOf(a).map(lawChange).filter(Boolean).map(c => {
+    const old = [...new Set(items.filter(i => i.date < c.e.date).map(i => i.k))]; if(!old.length) return "";
+    const all = old.length === new Set(items.map(i => i.k)).size;
+    const what = all && old.length > 1 && old.includes("video") ? "The video and PDFs here" : `The ${old.join(", ").replace(/, ([^,]*)$/, " and $1")} here`;
+    const how = c.e.process === "ordinance" ? "ordinance" : "amending Act";
+    return `<p class="since"><b>Law changed ${c.e.dateText ? "in " + c.e.dateText : "on " + fmt(c.e.date)}</b> by ${how}${sylOf(a).length > 1 ? ` (${c.name})` : ""}. ${what} ${items.some(i => i.out && i.date < c.e.date) && old.length === 1 ? "does not" : "may not"} include the change. <a href="#amendments/${c.id}">See what changed →</a></p>`; }).join("");
+}
 const COURSE = {cap3:"CAP III", adv:"Advisory", cap2old:"Old CAP II", app:"Application", beyond:"Beyond CA"};
 // one line per matched Act: "Advisory: LO2 – ..." (grouped cards name each Act)
 function applLine(a, field, label, missing){
@@ -752,8 +813,8 @@ function setupList(key, getActs, lvl){
   const filters = () => { const areas = ["All", ...new Set(getActs().map(a=>a.area))]; if(!areas.includes(area)) area = "All";
     $(`#f-${key}`).innerHTML = areas.map(a=>`<button type="button" aria-pressed="${a===area}" data-a="${a}">${a}</button>`).join(""); };
   const draw = () => { const q=$(`#q-${key}`).value.trim().toLowerCase();
-    const rows = getActs().filter(a=>(area==="All"||a.area===area) && (a.name + " " + (a.covers||"")).toLowerCase().includes(q));
-    $(`#list-${key}`).innerHTML = rows.length ? rows.map(a=>actCard(a,lvl)).join("") : `<div class="empty">No Act matches “${q}”. Try a shorter word, like “bank”.</div>`; };
+    const rows = getActs().filter(a=>(area==="All"||a.area===area) && found(cardText(a), q));
+    $(`#list-${key}`).innerHTML = rows.length ? rows.map(a=>actCard(a,lvl)).join("") : `<div class="empty">${none(q)}</div>`; };
   $(`#f-${key}`).addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; area=b.dataset.a; $$(`#f-${key} button`).forEach(x=>x.setAttribute("aria-pressed", x===b)); draw(); });
   $(`#q-${key}`).addEventListener("input", draw); filters(); draw();
   return () => { filters(); draw(); };
@@ -813,7 +874,7 @@ $("#latest-vids").innerHTML = vids.slice(0,4).map(a=>`<div class="vid">${thumb(a
 const HOME_NOTICES = 2;
 const NOTICES = (window.NOTICES || []).filter(n => n && n.title).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 const fresh = d => d && (Date.now() - new Date(d+"T00:00:00")) < 7*864e5;
-const noticeCard = n => `<article class="notice"><div class="top"><time>${fmt(n.date)}</time>${fresh(n.date) ? '<span class="new">New</span>' : ""}</div><h3>${n.title}</h3>${n.text ? `<p>${n.text}</p>` : ""}${n.link ? `<a href="${n.link}"${/^https?:/.test(n.link) ? ' target="_blank" rel="noopener"' : ""} data-goatcounter-click="site-notice-${slug(n.title)}">${n.linkText || "Open"} →</a>` : ""}</article>`;
+const noticeCard = n => `<article class="notice"><div class="top"><time>${fmt(n.date)}</time>${fresh(n.date) && !/^New\b/.test(n.title) ? '<span class="new">New</span>' : ""}</div><h3>${n.title}</h3>${n.text ? `<p>${n.text}</p>` : ""}${n.link ? `<a href="${n.link}"${/^https?:/.test(n.link) ? ' target="_blank" rel="noopener"' : ""} data-goatcounter-click="site-notice-${slug(n.title)}">${n.linkText || "Open"} →</a>` : ""}</article>`;
 if(NOTICES.length){
   $("#notices").innerHTML = NOTICES.slice(0, HOME_NOTICES).map(noticeCard).join("");
   $("#all-notices").textContent = `All notices (${NOTICES.length})`;
@@ -862,7 +923,7 @@ const amendTracks = a => { const ids = a.ids || []; const out = new Set();
   SYL.filter(x => ids.includes(x.id)).forEach(x => Object.keys(COURSE).forEach(k => { if(x[k]) out.add(COURSE[k]); })); return [...out]; };
 function amendCard(a){
   const [now, ...older] = a.events || [];
-  return `<article class="amend" id="am-${slug(a.act)}"><div class="hd"><div><h3>${a.act}</h3><div class="trk">${amendTracks(a).map(t => `<span>${t}</span>`).join("")}</div></div>${stageChip(a.stage)}</div>
+  return `<article class="amend" id="am-${slug(a.act)}" data-ids="${(a.ids||[]).join(" ")}"><div class="hd"><div><h3>${a.act}</h3><div class="trk">${amendTracks(a).map(t => `<span>${t}</span>`).join("")}</div></div>${stageChip(a.stage)}</div>
     ${a.summary ? `<p class="sum">${a.summary}</p>` : ""}
     ${now ? eventHtml(now) : ""}
     ${older.length ? `<details><summary>Earlier changes (${older.length})</summary>${older.map(e => `<div class="old">${eventHtml(e)}</div>`).join("")}</details>` : ""}
@@ -881,15 +942,15 @@ function amendCard(a){
   if(list.length) $("#amend-teaser").textContent = `${moving} Acts with an ordinance or bill now before Parliament`;
   const tracks = ["All", ...Object.values(COURSE).filter(c => list.some(a => amendTracks(a).includes(c)))]; let tr = "All";
   $("#f-am").innerHTML = tracks.map(t => `<button type="button" aria-pressed="${t==="All"}" data-a="${t}">${t}</button>`).join("");
-  const text = a => [a.act, a.summary, ...(a.events||[]).flatMap(e => [e.title, e.summary, e.sections, ...(e.changes||[])])].join(" ").toLowerCase();
+  const text = a => [...SYL.filter(x => (a.ids || []).includes(x.id)).map(sylText), a.act, a.summary, ...(a.events||[]).flatMap(e => [e.title, e.summary, e.sections, ...(e.changes||[])])].join(" ").toLowerCase();
   const draw = () => { const q = $("#q-am").value.trim().toLowerCase();
-    const rows = list.filter(a => (tr === "All" || amendTracks(a).includes(tr)) && text(a).includes(q));
-    $("#list-am").innerHTML = rows.length ? rows.map(amendCard).join("") : `<div class="empty">No Act matches “${q}”. Try a shorter word, like “bank”.</div>`; };
+    const rows = list.filter(a => (tr === "All" || amendTracks(a).includes(tr)) && found(text(a), q));
+    $("#list-am").innerHTML = rows.length ? rows.map(amendCard).join("") : `<div class="empty">${none(q)}</div>`; };
   $("#f-am").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; tr = b.dataset.a; $$("#f-am button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(); });
   $("#q-am").addEventListener("input", draw); draw();
   const tracked = new Set(list.flatMap(a => a.ids || []));
-  const none = SYL.filter(x => x.matrix !== false && x.year && !tracked.has(x.id) && Object.keys(COURSE).some(k => x[k]));
-  if(none.length){ $("#am-todo").innerHTML = none.map(x => `<li>${x.name}</li>`).join(""); $("#am-todo-n").textContent = `(${none.length} Acts)`; $("#am-todo-wrap").hidden = false; }
+  const quiet = SYL.filter(x => x.matrix !== false && x.year && !tracked.has(x.id) && Object.keys(COURSE).some(k => x[k]));
+  if(quiet.length){ $("#am-todo").innerHTML = quiet.map(x => `<li>${x.name}</li>`).join(""); $("#am-todo-n").textContent = `(${quiet.length} Acts)`; $("#am-todo-wrap").hidden = false; }
 })();
 
 // English translations list (built from every card's English PDF, matched to syllabus.js)
@@ -906,11 +967,11 @@ function amendCard(a){
   let sort = "az";
   const tags = e => Object.keys(COURSE).filter(k => e[k]).map(k => `<span>${COURSE[k]}</span>`).join("");
   const draw = () => { const q = $("#q-tr").value.trim().toLowerCase();
-    const list = [...rows.values()].filter(r => (r.e.name + " " + r.e.np).toLowerCase().includes(q))
+    const list = [...rows.values()].filter(r => found(sylText(r.e), q))
       .sort((x,y) => sort === "year" ? (x.e.year - y.e.year) || x.e.name.localeCompare(y.e.name) : x.e.name.localeCompare(y.e.name));
-    $("#list-tr").innerHTML = list.length ? list.map(r => `<div class="trrow"><div class="nm"><b>${r.e.name}</b><span class="np" lang="ne">${r.e.np}</span><span class="yr">${r.e.year} BS · ${ad(r.e.year)} AD</span><span class="trk">${tags(r.e)}</span></div>
+    $("#list-tr").innerHTML = list.length ? list.map(r => `<div class="trrow"><div class="nm"><b>${pageOf(r.e) ? `<a href="${pageOf(r.e)}">${r.e.name}</a>` : r.e.name}</b><span class="np" lang="ne">${r.e.np}</span><span class="yr">${r.e.year} BS · ${ad(r.e.year)} AD</span><span class="trk">${tags(r.e)}</span></div>
       <div class="acts"><a class="btn dl" href="${href(r.en)}" download data-dl data-goatcounter-click="site-dl-translation-${r.e.id}">English PDF</a>${r.np && r.np.link ? `<a class="btn line" href="${r.np.link}" target="_blank" rel="noopener" data-goatcounter-click="site-np-translation-${r.e.id}">Official Nepali</a>` : ""}<span class="meta"><span>${r.en.version}</span><span>${fmt(r.en.date)}</span></span></div></div>`).join("")
-      : `<div class="empty">No Act matches “${q}”.</div>`; };
+      : `<div class="empty">${none(q)}</div>`; };
   $("#f-tr").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; sort = b.dataset.s; $$("#f-tr button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(); });
   $("#q-tr").addEventListener("input", draw); draw();
 })();
@@ -949,26 +1010,71 @@ function amendCard(a){
   const cell = v => v === true ? `<td class="y">✓</td>` : v ? `<td class="y">✓<small>${v}</small></td>` : `<td class="n">–</td>`;
   const badge = x => x.adv && !x.cap3 && /new/.test(x.adv) ? `<span class="bdg new">New in Advisory</span>` : x.cap3 && !x.adv ? `<span class="bdg drop">Not in Advisory</span>` : "";
   const draw = () => { const q = $("#q-mx").value.trim().toLowerCase();
-    const rows = SYL.filter(x => x.matrix !== false && (f === "All" || x[f]) && (x.name + " " + x.np).toLowerCase().includes(q));
+    const rows = SYL.filter(x => x.matrix !== false && (f === "All" || x[f]) && found(sylText(x), q));
     $("#mx").innerHTML = `<thead><tr><th scope="col">Act</th>${cols.map(c => `<th scope="col">${HEAD[c]}</th>`).join("")}</tr></thead><tbody>${
-      rows.map(x => `<tr><th scope="row">${x.name}${badge(x)}</th>${cols.map(c => cell(x[c])).join("")}</tr>`).join("") ||
-      `<tr><td colspan="6" class="n">No Act matches “${q}”.</td></tr>`}</tbody>`; };
+      rows.map(x => `<tr><th scope="row">${pageOf(x) ? `<a href="${pageOf(x)}">${x.name}</a>` : x.name}${badge(x)}</th>${cols.map(c => cell(x[c])).join("")}</tr>`).join("") ||
+      `<tr><td colspan="6" class="n">${none(q)}</td></tr>`}</tbody>`; };
   $("#f-mx").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; f = b.dataset.c; $$("#f-mx button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(); });
   $("#q-mx").addEventListener("input", draw); draw();
 })();
 
 // routing (old #banking links still work and open the Beyond CA section)
-const VIEWS=["home","cap-iii","cap-ii","beyond-ca","translations","amendments","syllabus","notices","about"];
+// overall search: Acts, exam material, amendment tracker, notices
+const EXAMS = [...(window.CAP3_EXAM || []).map(m => ({...m, c:"CAP III", v:"cap-iii"})), ...(window.CAP2_EXAM || []).map(m => ({...m, c:"CAP II", v:"cap-ii"}))].filter(m => !m.placeholder);
+const SKIP = /^(the|of|and|on|for|in|act|acts|law|laws|nepal|nepali|english|pdf|notes?|section|sections|sec|s|ऐन|दफा)$/;
+const plain = s => String(s || "").replace(/<[^>]*>/g, " ").toLowerCase();
+// a typed word must match the start of a word
+const starts = (text, ws) => { const t = " " + plain(text).replace(/[^\p{L}\p{M}\p{N}]+/gu, " "); return ws.every(w => t.includes(" " + w)); };
+function searchAll(raw){
+  const typed = plain(raw).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  const noSec = typed.filter(w => !/^[0-9]{1,3}[a-z]?$/.test(w) && !SKIP.test(w)), ws = noSec.length ? noSec : typed;
+  const secNote = typed.some(w => /^[0-9]{1,3}[a-z]?$/.test(w)) && noSec.length;
+  if(!ws.length) return null;
+  const info = x => (window.ACT_INFO || {})[x.id] || {};
+  const acts = SYL.filter(x => x.matrix !== false), top = acts.filter(x => starts(sylText(x), ws));
+  return { ws, secNote, acts: [...top, ...acts.filter(x => !top.includes(x) && starts(sylText(x) + " " + (info(x).about || ""), ws))], info,
+    exams: EXAMS.filter(m => starts([m.c, m.type, m.title, m.desc].join(" "), ws)),
+    ams: (window.AMENDMENTS || []).filter(a => starts([...SYL.filter(x => (a.ids || []).includes(x.id)).map(sylText), a.act, a.summary, ...(a.events || []).flatMap(e => [e.title, e.summary, ...(e.changes || [])])].join(" "), ws)),
+    notes: NOTICES.filter(n => starts(n.title + " " + (n.text || ""), ws)) };
+}
+function actHit(x, about){
+  const card = l => (l || []).find(a => sylOf(a).some(s => s.id === x.id)), c3 = card(window.CAP3_ACTS), c2 = card(window.CAP2_ACTS), bk = card(window.BANK_ACTS);
+  const vid = (a, t) => a && a.video ? `<a href="${a.video.link}" target="_blank" rel="noopener">${TRI}${t}</a>` : "";
+  const view = c3 ? "cap-iii" : c2 ? "cap-ii" : "beyond-ca", main = pageOf(x) || "#" + view;
+  return `<div class="hit"><h3><a href="${main}">${x.name}</a></h3>${x.np ? `<div class="np" lang="ne">${x.np}</div>` : ""}${about ? `<p>${about}</p>` : ""}
+    <div class="lk">${pageOf(x) ? `<a href="${main}">Act page: PDFs and videos →</a>` : `<span>Study material coming soon</span>`}${vid(c3 || bk, "Complete video")}${vid(c2, "CAP II video")}</div></div>`;
+}
+function drawHits(q){
+  const box = $("#hits"), r = searchAll(q);
+  if(!r){ box.innerHTML = `<div class="try">${["BAFIA","कम्पनी","AML","cheque","ordinance","penalties"].map(t => `<a class="btn line" href="#search/${encodeURIComponent(t)}">${t}</a>`).join("")}</div>`; return; }
+  const grp = (t, l) => l.length ? `<h2 class="hitg">${t} (${l.length})</h2><div class="hitl">${l.join("")}</div>` : "";
+  const html = grp("Acts", r.acts.map(x => actHit(x, r.info(x).about)))
+    + grp("Exam material", r.exams.map(m => `<div class="hit"><h3><a href="#${m.v}/exam">${m.title}</a></h3><p>${m.c} · ${m.desc || m.type || ""}</p></div>`))
+    + grp("Amendments", r.ams.map(a => `<div class="hit"><h3><a href="#amendments/${(a.ids || [])[0]}">${a.act}</a></h3><p>${a.events[0].title}${a.summary ? ". " + a.summary : ""}</p></div>`))
+    + grp("Notices", r.notes.map(n => `<div class="hit"><h3><a href="#notices">${n.title}</a></h3><p>${fmt(n.date)}</p></div>`));
+  box.innerHTML = (r.secNote ? `<p class="note">Section numbers cannot be searched yet. Showing results for “${r.ws.join(" ").replace(/[&<>"]/g, "")}”.</p>` : "") + (html || `<div class="empty" style="margin-top:18px">Nothing found for “${q.replace(/[&<>"]/g, "")}”. Try the short name or one word, like “BAFIA” or “bank”.</div>`);
+}
+$("#q-all").addEventListener("input", e => { const q = e.target.value; drawHits(q); try { history.replaceState(null, "", "#search" + (q.trim() ? "/" + encodeURIComponent(q.trim()) : "")); } catch(_){} });
+$("#q-all").addEventListener("keydown", e => { if(e.key === "Enter") e.target.blur(); });
+const homeGo = () => { const q = $("#q-home").value.trim(); location.hash = "search" + (q ? "/" + encodeURIComponent(q) : ""); };
+$("#home-go").addEventListener("click", homeGo);
+$("#q-home").addEventListener("keydown", e => { if(e.key === "Enter") homeGo(); });
+const VIEWS=["home","search","cap-iii","cap-ii","beyond-ca","translations","amendments","syllabus","notices","about"];
 const ALIAS={banking:"beyond-ca"};
-function route(){ const h=location.hash.slice(1); if(ALIAS[h]){ history.replaceState(null,"","#"+ALIAS[h]); }
+function route(){ const [h, sub] = location.hash.slice(1).split("/"); if(ALIAS[h]){ history.replaceState(null,"","#"+ALIAS[h]); }
   const v=VIEWS.includes(ALIAS[h]||h)?(ALIAS[h]||h):"home";
   $$("[data-view]").forEach(el=>el.hidden=el.dataset.view!==v);
-  $$("nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $$("nav a, .srch").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  const cur = $("nav a[aria-current]"), bar = $("header.top nav"); if(cur && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = cur.offsetLeft - bar.offsetLeft - (bar.clientWidth - cur.offsetWidth)/2;
   window.scrollTo(0,0);
+  if(v === "search"){ let q = ""; try { q = decodeURIComponent(sub || ""); } catch(_){} $("#q-all").value = q; drawHits(q); if(!q) $("#q-all").focus({preventScroll:true}); }
+  if(sub === "exam"){ const t = $(`[data-view="${v}"] [data-t="exam"]`); if(t) t.click(); }
+  if(v === "amendments" && sub){ const card = $$("#list-am .amend").find(c => c.dataset.ids.split(" ").includes(sub)); if(card) card.scrollIntoView(); }
   if(route.done && window.goatcounter && goatcounter.count) goatcounter.count({path: location.host + "/" + v});
   route.done = true;
 }
 addEventListener("hashchange",route); route();
+$(".skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); });
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-dl]"); if(a && !LIVE){e.preventDefault(); toast("Draft preview: the PDF downloads once the site is live.");}});
 $("#copy").addEventListener("click",()=>{const m=$("#mail").textContent; (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast("Email copied")).catch(()=>{const r=document.createRange(); r.selectNodeContents($("#mail")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected – press Ctrl+C to copy");});});
