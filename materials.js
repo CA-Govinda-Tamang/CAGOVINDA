@@ -453,11 +453,10 @@ window.BANK_ACTS = [
   {
     name:    "Negotiable Instruments Act, 2034",
     area:    "Banking & Payments",
-    soon:    true,
-    video:   null,
+    video:   { link: "https://youtu.be/Ja7RgoNEq9c", date: "2026-12-26" },
     bareNp:  { link: "https://lawcommission.gov.np/content/12209/12209-negotiable-instruments-act-20/" },
     bareEn:  { file: "files/banking/english/Negotiable_Instruments_Act_2034_English.pdf", version: "v1.0", date: "2026-11-22" },
-    summary: null
+    summary: { file: "files/banking/summary/Negotiable_Instruments_Act_2034_Summary.pdf", version: "v1.0", date: "2026-12-27" }
   },
   {
     name:    "Right to Information Act, 2064",
