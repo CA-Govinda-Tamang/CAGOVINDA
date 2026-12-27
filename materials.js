@@ -472,6 +472,9 @@ window.BANK_ACTS = [
 // ----------------------- Notices and corrections ---------------------------
 // Newest first. Home page shows the latest 2; the Notices tab shows all.
 window.NOTICES = [
+  { date: "2026-12-27", title: "New: Negotiable Instruments Act, 2034 – video and summary",
+    text: "The complete section-wise video lecture and infographic summary PDF, including practical examples, are now available under Nepal Laws – Beyond CA. The official Nepali text and unofficial English translation are also available.",
+    link: "/acts/negotiable-instruments-act-2034", linkText: "Open Negotiable Instruments Act, 2034" },
   { date: "2026-12-22", title: "New: English translations of the PPP and Investment Act, 2075 and Secured Transactions Act, 2063",
     text: "Unofficial English translations (PDF) of both Acts are now available, with links to the official Nepali text. Videos and summaries are coming soon. Both Acts are part of the Advisory Level syllabus from June 2028. The PPP translation does not include the ordinance of 8 December 2026.",
     link: "#beyond-ca", linkText: "Open Nepal Laws – Beyond CA" },
